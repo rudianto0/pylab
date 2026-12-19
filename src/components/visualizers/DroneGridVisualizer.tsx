@@ -17,27 +17,55 @@ interface DroneGridVisualizerProps {
 
 type Dir = 0 | 1 | 2 | 3; // 0: right, 1: down, 2: left, 3: up
 
-function parseDroneCommands(code: string): ("maju" | "kanan" | "kiri")[] {
-  const cmds: ("maju" | "kanan" | "kiri")[] = [];
-  const lines = code.split("\n");
+function getIndentLevel(line: string): number {
+  let count = 0;
+  for (const ch of line) {
+    if (ch === " ") count += 1;
+    else if (ch === "\t") count += 4;
+    else break;
+  }
+  return count;
+}
 
-  let i = 0;
+function parseDroneBlock(lines: string[], startIdx: number, baseIndent: number): {
+  cmds: ("maju" | "kanan" | "kiri")[];
+  nextIdx: number;
+} {
+  const cmds: ("maju" | "kanan" | "kiri")[] = [];
+  let i = startIdx;
+
   while (i < lines.length) {
-    const line = lines[i];
-    const trimmed = line.trim();
+    const raw = lines[i];
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed.startsWith("#")) {
+      i++;
+      continue;
+    }
+
+    const indent = getIndentLevel(raw);
+    if (indent < baseIndent) {
+      break;
+    }
+
     const loopMatch = trimmed.match(/^for\s+\w+\s+in\s+range\((\d+)\):/);
     if (loopMatch) {
       const count = Math.min(30, parseInt(loopMatch[1], 10));
-      const bodyCmds: ("maju" | "kanan" | "kiri")[] = [];
       i++;
-      while (i < lines.length && (lines[i].startsWith("    ") || lines[i].startsWith("\t") || lines[i].trim() === "")) {
-        const inner = lines[i].trim();
-        if (inner.includes("drone.maju")) bodyCmds.push("maju");
-        else if (inner.includes("drone.belok_kanan")) bodyCmds.push("kanan");
-        else if (inner.includes("drone.belok_kiri")) bodyCmds.push("kiri");
-        i++;
+      // Find the indentation level of the first non-empty line inside the loop body
+      let bodyStart = i;
+      while (bodyStart < lines.length && (!lines[bodyStart].trim() || lines[bodyStart].trim().startsWith("#"))) {
+        bodyStart++;
       }
-      for (let c = 0; c < count; c++) cmds.push(...bodyCmds);
+      if (bodyStart < lines.length && getIndentLevel(lines[bodyStart]) > indent) {
+        const bodyIndent = getIndentLevel(lines[bodyStart]);
+        const nested = parseDroneBlock(lines, bodyStart, bodyIndent);
+        for (let c = 0; c < count; c++) {
+          cmds.push(...nested.cmds);
+        }
+        i = nested.nextIdx;
+      } else {
+        i = bodyStart;
+      }
       continue;
     }
 
@@ -46,7 +74,13 @@ function parseDroneCommands(code: string): ("maju" | "kanan" | "kiri")[] {
     else if (trimmed.includes("drone.belok_kiri")) cmds.push("kiri");
     i++;
   }
-  return cmds;
+
+  return { cmds, nextIdx: i };
+}
+
+function parseDroneCommands(code: string): ("maju" | "kanan" | "kiri")[] {
+  const lines = code.split(/\r?\n/);
+  return parseDroneBlock(lines, 0, 0).cmds;
 }
 
 export function DroneGridVisualizer({

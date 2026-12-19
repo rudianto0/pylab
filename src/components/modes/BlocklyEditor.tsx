@@ -85,6 +85,7 @@ export function BlocklyEditor({ initialCode, onCodeChange }: BlocklyEditorProps)
   useEffect(() => {
     if (!containerRef.current) return;
     registerCustomBlocks();
+    pythonGenerator.INDENT = "    ";
 
     const labDarkTheme = Blockly.Theme.defineTheme("learnpyDark", {
       name: "learnpyDark",
@@ -104,6 +105,7 @@ export function BlocklyEditor({ initialCode, onCodeChange }: BlocklyEditorProps)
 
     const workspace = Blockly.inject(containerRef.current, {
       toolbox: TOOLBOX,
+      media: "https://unpkg.com/blockly@11.2.2/media/",
       grid: { spacing: 20, length: 3, colour: "#25314D", snap: true },
       zoom: { controls: true, wheel: true, startScale: 0.95, maxScale: 1.5, minScale: 0.6 },
       trashcan: true,
