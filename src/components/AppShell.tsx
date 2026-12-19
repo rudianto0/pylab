@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center bg-[#F4F6F9] dark:bg-[#0F141E]">
         <div className="flex items-center gap-2 text-sm text-[#526075] dark:text-[#94A3B8]">
           <Cpu className="w-5 h-5 text-[#3B5BDB] dark:text-[#748FFC] animate-spin" />
-          Memuat ruang belajar LearnPy Lab...
+          Memuat ruang belajar PY Lab...
         </div>
       </div>
     );
@@ -114,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <div>
               <span className="font-bold text-base tracking-tight block leading-none">
-                LearnPy Lab
+                PY Lab
               </span>
               <span className="text-[11px] text-[#526075] dark:text-[#94A3B8]">
                 Python &amp; AI Studio
@@ -195,7 +195,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="w-7 h-7 rounded-lg bg-[#3B5BDB] text-white flex items-center justify-center">
               <Cpu className="w-4 h-4" />
             </div>
-            <span>LearnPy Lab</span>
+            <span>PY Lab</span>
           </Link>
 
           <div className="flex items-center gap-1.5">

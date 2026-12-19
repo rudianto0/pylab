@@ -45,7 +45,7 @@ export function Navbar() {
               <Cpu className="w-5 h-5" />
             </div>
             <span className="bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
-              LearnPy Lab
+              PY Lab
             </span>
           </Link>
 

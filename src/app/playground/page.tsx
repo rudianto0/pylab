@@ -14,7 +14,7 @@ const BlocklyEditor = dynamic(
   { ssr: false }
 );
 
-const DEFAULT_SANDBOX_CODE = `# Sandbox Bebas LearnPy Lab
+const DEFAULT_SANDBOX_CODE = `# Sandbox Bebas PY Lab
 # Kamu bisa mencoba Python murni, NumPy, Pandas, atau Scikit-Learn!
 import numpy as np
 
@@ -86,7 +86,7 @@ export default function PlaygroundPage() {
           <button
             type="button"
             onClick={() =>
-              downloadColabNotebook("Sandbox Eksperimen", code, "Eksperimen dari LearnPy Lab")
+              downloadColabNotebook("Sandbox Eksperimen", code, "Eksperimen dari PY Lab")
             }
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30"
           >

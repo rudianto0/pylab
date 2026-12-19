@@ -36,7 +36,7 @@ export const phase2: Phase = {
         "Pemanggilan fungsi `print(...)` di luar fungsi kembali ke indentasi 0.",
       ],
       starterCode: `def sapa_pengguna(nama):
-    pesan = f"Halo {nama}, selamat datang di LearnPy Lab!"
+    pesan = f"Halo {nama}, selamat datang di PY Lab!"
     return pesan
 
 hasil = sapa_pengguna("Rudi")
@@ -44,7 +44,7 @@ print(hasil)
 `,
       puzzleLines: [
         { id: "p1", code: `def sapa_pengguna(nama):`, correctOrder: 0, correctIndent: 0 },
-        { id: "p2", code: `pesan = f"Halo {nama}, selamat datang di LearnPy Lab!"`, correctOrder: 1, correctIndent: 1 },
+        { id: "p2", code: `pesan = f"Halo {nama}, selamat datang di PY Lab!"`, correctOrder: 1, correctIndent: 1 },
         { id: "p3", code: `return pesan`, correctOrder: 2, correctIndent: 1 },
         { id: "p4", code: `hasil = sapa_pengguna("Rudi")`, correctOrder: 3, correctIndent: 0 },
         { id: "p5", code: `print(hasil)`, correctOrder: 4, correctIndent: 0 },

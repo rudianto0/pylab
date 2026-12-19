@@ -60,7 +60,7 @@ export default function LoginPage() {
             <div className="w-11 h-11 rounded-2xl bg-[#3B5BDB] text-white flex items-center justify-center mx-auto shadow-sm">
               <Cpu className="w-6 h-6" />
             </div>
-            <h1 className="text-xl font-extrabold">Masuk ke LearnPy Lab</h1>
+            <h1 className="text-xl font-extrabold">Masuk ke PY Lab</h1>
             <p className="text-xs text-[#526075] dark:text-[#94A3B8]">
               Lanjutkan progres belajar, kuis, dan daily streak kamu.
             </p>

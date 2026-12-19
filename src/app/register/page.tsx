@@ -88,7 +88,7 @@ export default function RegisterPage() {
             </div>
 
             <p className="text-sm text-[#526075] dark:text-[#94A3B8] leading-[1.6]">
-              Akun berhasil dibuat! Karena LearnPy Lab tidak memakai email,{" "}
+              Akun berhasil dibuat! Karena PY Lab tidak memakai email,{" "}
               <strong>Recovery Code</strong> ini adalah satu-satunya kunci untuk mereset password
               jika suatu saat kamu lupa. Kode ini <strong>hanya ditampilkan 1 kali</strong>.
             </p>
@@ -135,7 +135,7 @@ export default function RegisterPage() {
               <div className="w-11 h-11 rounded-2xl bg-[#3B5BDB] text-white flex items-center justify-center mx-auto shadow-sm">
                 <Cpu className="w-6 h-6" />
               </div>
-              <h1 className="text-xl font-extrabold">Daftar Akun LearnPy Lab</h1>
+              <h1 className="text-xl font-extrabold">Daftar Akun PY Lab</h1>
               <p className="text-xs text-[#526075] dark:text-[#94A3B8]">
                 Gratis &amp; tanpa email. Cukup siapkan username dan password.
               </p>

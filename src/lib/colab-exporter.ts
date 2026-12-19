@@ -16,7 +16,7 @@ export function downloadColabNotebook(title: string, code: string, description: 
       {
         cell_type: "markdown",
         metadata: {},
-        source: [`# LearnPy Lab — ${title}\n`, `\n`, `${description}\n`],
+        source: [`# PY Lab — ${title}\n`, `\n`, `${description}\n`],
       },
       {
         cell_type: "code",

@@ -40,7 +40,7 @@ export default function LandingPage() {
             <div className="w-9 h-9 rounded-xl bg-[#3B5BDB] text-white flex items-center justify-center shadow-sm">
               <Cpu className="w-5 h-5" />
             </div>
-            <span className="tracking-tight">LearnPy Lab</span>
+            <span className="tracking-tight">PY Lab</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -236,7 +236,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="border-t border-[#E2E8F0] dark:border-[#263043] py-6 text-center text-xs text-[#526075] dark:text-[#94A3B8]">
-        LearnPy Lab — 100% Free &amp; Open-Source Interactive Python &amp; AI Learning Platform
+        PY Lab — 100% Free &amp; Open-Source Interactive Python &amp; AI Learning Platform
       </footer>
     </div>
   );

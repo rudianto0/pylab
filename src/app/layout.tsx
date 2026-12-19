@@ -3,7 +3,7 @@ import "./globals.css";
 import { ThemeSync } from "@/components/ThemeSync";
 
 export const metadata: Metadata = {
-  title: "LearnPy Lab — Belajar Logika, Algoritma, Python & AI",
+  title: "PY Lab — Belajar Logika, Algoritma, Python & AI",
   description:
     "Laboratorium interaktif belajar pemrograman dari nol hingga Machine Learning & Deep Learning dengan gaya Nordic Calm.",
 };

@@ -136,7 +136,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
       <div className="flex-1 flex items-center justify-center min-h-[70vh]">
         <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
           <Cpu className="w-5 h-5 text-cyan-600 animate-spin" />
-          Memeriksa sesi LearnPy Lab...
+          Memeriksa sesi PY Lab...
         </div>
       </div>
     );
@@ -204,7 +204,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
             }}
             className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm transition"
           >
-            {mode === "forgot" ? "Lanjut ke Halaman Masuk" : "Selesai & Masuk ke LearnPy Lab"}
+            {mode === "forgot" ? "Lanjut ke Halaman Masuk" : "Selesai & Masuk ke PY Lab"}
           </button>
         </div>
       </div>
@@ -220,7 +220,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-white mx-auto shadow-md">
               <Cpu className="w-7 h-7" />
             </div>
-            <h1 className="text-xl font-extrabold">Selamat Datang di LearnPy Lab</h1>
+            <h1 className="text-xl font-extrabold">Selamat Datang di PY Lab</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {mode === "login"
                 ? "Masuk untuk melanjutkan progres belajar, kuis, dan daily streak kamu."

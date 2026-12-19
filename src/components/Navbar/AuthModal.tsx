@@ -198,7 +198,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             <Cloud className="w-5 h-5 text-cyan-400" />
             <h2 className="text-base font-bold">
               {user
-                ? "Akun LearnPy Lab"
+                ? "Akun PY Lab"
                 : mode === "login"
                 ? "Masuk ke Akun"
                 : mode === "register"
