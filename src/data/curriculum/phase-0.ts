@@ -7,35 +7,41 @@ export const phase0: Phase = {
   shortTitle: "Logika Dasar",
   rankTitle: "Logic Initiate",
   description:
-    "Mulai dari nol tanpa mengetik kode. Latih cara berpikir terstruktur, mengenali pola, dan logika Benar/Salah lewat blok visual & simulasi interaktif.",
+    "Mulai dari nol tanpa takut sintaks. Latih cara berpikir terstruktur, mengenali pola, operator perbandingan, dan logika Benar/Salah lewat blok visual & simulasi sirkuit.",
   accentColor: "cyan",
-  modeSummary: "100% Blok Visual & Simulasi Sirkuit",
+  modeSummary: "Blok Visual + Simulasi Sirkuit Boolean",
   lessons: [
     {
       slug: "0-1-instruksi-berurutan",
       phaseId: "phase-0",
       order: 1,
       title: "0.1 Instruksi Berurutan (Sequence)",
-      subtitle: "Belajar memberi perintah langkah demi langkah ke drone lab.",
+      subtitle: "Memberi perintah langkah demi langkah yang literal ke drone lab.",
       xpReward: 40,
       mode: "blockly",
       visualizer: "drone-grid",
       pedagogy: {
         analogy:
-          "Bayangkan kamu memberi instruksi membuat kopi ke robot yang sangat literal. Robot tidak bisa menebak maksudmu—kalau kamu lupa menyuruh 'ambil gelas', kopi akan tumpah!",
+          "Bayangkan kamu memberi instruksi membuat kopi ke robot yang sangat literal. Robot tidak bisa menebak maksudmu—kalau lupa menyuruh 'ambil gelas', air akan tumpah!",
         experimentGuide:
-          "Susun blok Maju dan Belok di kanvas untuk menggerakkan Drone dari titik biru menuju target baterai hijau di koordinat (3, 1).",
+          "Susun blok Maju dan Belok di kanvas untuk menggerakkan Drone dari titik biru (0,0) menuju baterai hijau di (3,1).",
         codeBridge:
-          "Lihat panel Python di samping: setiap blok yang kamu pasang otomatis berubah menjadi baris perintah `drone.maju()` yang dibaca komputer dari atas ke bawah.",
+          "Setiap blok yang kamu pasang otomatis diterjemahkan menjadi baris perintah `drone.maju()` yang dibaca komputer dari atas ke bawah.",
         challengePrompt:
           "Antarkan drone ke titik tujuan (3, 1) tanpa menabrak dinding rintangan!",
       },
       hints: [
-        "Perhatikan arah hadap awal drone (menghadap ke kanan). Hitung berapa langkah maju yang dibutuhkan ke kanan.",
-        "Dari (0,0) ke (3,0) butuh 3x maju, lalu belok kanan (ke bawah) dan 1x maju.",
+        "Drone awalnya menghadap ke kanan. Hitung langkah lurus ke kanan sebelum turun.",
+        "Dari (0,0) ke (3,0) butuh 3x maju, lalu belok kanan (menghadap bawah) dan 1x maju.",
         "Susunan blok: Maju → Maju → Maju → Belok Kanan → Maju.",
       ],
-      starterCode: `# Drone otomatis dikendalikan oleh blok visual
+      starterCode: `# Susun blok visual untuk menggerakkan drone ke (3, 1)
+drone.maju()
+`,
+      solutionCode: `drone.maju()
+drone.maju()
+drone.maju()
+drone.belok_kanan()
 drone.maju()
 `,
       droneConfig: {
@@ -60,27 +66,30 @@ drone.maju()
       slug: "0-2-pengenalan-pola",
       phaseId: "phase-0",
       order: 2,
-      title: "0.2 Pengenalan Pola & Perulangan Awal",
-      subtitle: "Menyederhanakan langkah berulang dengan blok Ulangi.",
+      title: "0.2 Pengenalan Pola & Blok Ulangi",
+      subtitle: "Menyederhanakan langkah berulang agar algoritma lebih ringkas.",
       xpReward: 45,
       mode: "blockly",
       visualizer: "drone-grid",
       pedagogy: {
         analogy:
-          "Daripada menulis 'Maju' sebanyak 4 kali berturut-turut, lebih cerdas jika kita bilang: 'Ulangi 4 kali: Maju'. Itulah inti pengenalan pola!",
+          "Daripada menulis 'Maju' 4 kali berturut-turut, kita cukup bilang: 'Ulangi 4 kali: Maju'. Itulah inti pengenalan pola!",
         experimentGuide:
           "Gunakan blok `Ulangi ... kali` untuk menggerakkan drone melintasi koridor lurus menuju target (4, 0).",
         codeBridge:
-          "Di Python, blok Ulangi berubah menjadi `for _ in range(4):` yang akan kamu kuasai di fase berikutnya.",
+          "Di Python nanti, blok Ulangi menjadi `for _ in range(4):`.",
         challengePrompt:
           "Selesaikan misi menuju (4, 0) dengan memanfaatkan blok Ulangi.",
       },
       hints: [
         "Target berada 4 langkah lurus di depan drone.",
         "Pasang blok 'Ulangi 4 kali', lalu masukkan 1 blok 'Maju' di dalamnya.",
-        "for _ in range(4): drone.maju()",
+        "Pastikan hasil akhirnya menuju koordinat (4, 0).",
       ],
-      starterCode: `for _ in range(4):
+      starterCode: `# Gunakan blok Ulangi untuk menempuh 4 langkah ke (4, 0)
+drone.maju()
+`,
+      solutionCode: `for _ in range(4):
     drone.maju()
 `,
       droneConfig: {
@@ -102,72 +111,148 @@ drone.maju()
       ],
     },
     {
-      slug: "0-3-gerbang-logika-boolean",
+      slug: "0-3-operator-perbandingan",
       phaseId: "phase-0",
       order: 3,
-      title: "0.3 Logika Boolean & Gerbang (AND, OR, NOT)",
-      subtitle: "Eksperimen saklar Benar/Salah untuk membuka pintu keamanan lab.",
-      xpReward: 50,
-      mode: "visualizer",
+      title: "0.3 Operator Perbandingan & Nilai Boolean",
+      subtitle: "Mengajarkan komputer membandingkan angka untuk menghasilkan True atau False.",
+      xpReward: 45,
+      mode: "python",
       visualizer: "logic-gates",
       pedagogy: {
         analogy:
-          "Brankas bank butuh kunci A DAN kunci B (keduanya wajib ada). Pintu rumah bisa dibuka dengan kunci ATAU sidik jari (salah satu cukup). Lampu taman menyala jika TIDAK ada matahari.",
+          "Seperti penjaga wahana yang mengecek syarat: apakah `tinggi >= 120`? Jawabannya hanya dua kemungkinan: Ya (`True`) atau Tidak (`False`).",
         experimentGuide:
-          "Klik saklar A dan B pada Simulator Gerbang Logika di kanan. Amati bagaimana output lampu berubah untuk gerbang AND, OR, dan NOT.",
+          "Lengkapi ekspresi perbandingan di editor Python untuk mengecek apakah suhu ruang server aman dan apakah skor memenuhi syarat lulus.",
         codeBridge:
-          "Di Python, kondisi seperti ini ditulis langsung menggunakan kata `and`, `or`, `not` dengan nilai `True` dan `False`.",
+          "Operator perbandingan (`==`, `!=`, `<`, `>`, `<=`, `>=`) adalah fondasi dari semua keputusan `if/else` dan filter data di Pandas.",
         challengePrompt:
-          "Tulis ekspresi logika Python di bawah agar `pintu_terbuka` bernilai `True` ketika `punya_kartu = True` dan `pin_benar = True`.",
+          "Lengkapi variabel `lulus` (True jika `skor >= 75`) dan `bukan_nol` (True jika `energi != 0`).",
       },
       hints: [
-        "Gunakan operator `and` untuk memastikan kedua syarat bernilai True.",
-        "Formatnya: `pintu_terbuka = punya_kartu and pin_benar`",
-        "Pastikan hasil cetak (`print`) bernilai `True`.",
+        "Gunakan operator `>=` untuk mengecek 'lebih besar atau sama dengan'.",
+        "Gunakan operator `!=` untuk mengecek 'tidak sama dengan'.",
+        "Tulis: `lulus = skor >= 75` dan `bukan_nol = energi != 0`.",
       ],
-      starterCode: `punya_kartu = True
-pin_benar = True
+      starterCode: `skor = 82
+energi = 15
 
-# Ubah bagian di bawah menggunakan operator logika:
-pintu_terbuka = punya_kartu and pin_benar
-print("Pintu terbuka:", pintu_terbuka)
+# TODO: Ganti None dengan ekspresi perbandingan yang benar
+lulus = None
+bukan_nol = None
+
+print("Lulus:", lulus, "| Bukan nol:", bukan_nol)
+`,
+      solutionCode: `skor = 82
+energi = 15
+
+lulus = skor >= 75
+bukan_nol = energi != 0
+
+print("Lulus:", lulus, "| Bukan nol:", bukan_nol)
 `,
       testCases: [
         {
-          id: "tc-bool",
-          description: "Variabel pintu_terbuka bernilai True saat kedua syarat True",
-          assertCode: `assert pintu_terbuka is True`,
+          id: "tc-cmp-1",
+          description: "lulus bernilai True (Boolean) untuk skor 82",
+          assertCode: `assert lulus is True`,
+        },
+        {
+          id: "tc-cmp-2",
+          description: "bukan_nol bernilai True (Boolean) untuk energi 15",
+          assertCode: `assert bukan_nol is True`,
         },
       ],
     },
     {
-      slug: "0-4-boss-kurir-otonom",
+      slug: "0-4-gerbang-logika-boolean",
       phaseId: "phase-0",
       order: 4,
+      title: "0.4 Gerbang Logika (AND, OR, NOT)",
+      subtitle: "Menggabungkan beberapa syarat keamanan menggunakan saklar logika.",
+      xpReward: 55,
+      mode: "visualizer",
+      visualizer: "logic-gates",
+      pedagogy: {
+        analogy:
+          "Brankas butuh kunci A DAN kunci B (`and`). Pintu rumah bisa dibuka dengan kunci ATAU sidik jari (`or`). Lampu taman menyala jika TIDAK ada matahari (`not`).",
+        experimentGuide:
+          "Uji saklar A dan B di simulator gerbang logika sebelah kanan, lalu tulis aturan akses lab di editor kode.",
+        codeBridge:
+          "Di Python, kata kunci logika ditulis langsung dengan huruf kecil: `and`, `or`, `not`.",
+        challengePrompt:
+          "Lengkapi `akses_lab` agar bernilai `True` jika `punya_kartu` AND `pin_benar`, ATAU `adalah_admin` bernilai `True`. Dan `alarm_mati` bernilai `True` jika TIDAK ada `bahaya`.",
+      },
+      hints: [
+        "Gabungkan dengan tanda kurung: `(punya_kartu and pin_benar) or adalah_admin`.",
+        "Untuk membalikkan Boolean `bahaya`, gunakan operator `not`.",
+        "Tulis `alarm_mati = not bahaya`.",
+      ],
+      starterCode: `punya_kartu = True
+pin_benar = False
+adalah_admin = True
+bahaya = False
+
+# TODO: Lengkapi aturan akses lab dan status alarm
+akses_lab = None
+alarm_mati = None
+
+print("Akses lab:", akses_lab, "| Alarm mati:", alarm_mati)
+`,
+      solutionCode: `punya_kartu = True
+pin_benar = False
+adalah_admin = True
+bahaya = False
+
+akses_lab = (punya_kartu and pin_benar) or adalah_admin
+alarm_mati = not bahaya
+
+print("Akses lab:", akses_lab, "| Alarm mati:", alarm_mati)
+`,
+      testCases: [
+        {
+          id: "tc-bool-1",
+          description: "akses_lab bernilai True sesuai kombinasi AND/OR",
+          assertCode: `assert akses_lab is True`,
+        },
+        {
+          id: "tc-bool-2",
+          description: "alarm_mati bernilai True saat bahaya False",
+          assertCode: `assert alarm_mati is True`,
+        },
+      ],
+    },
+    {
+      slug: "0-5-boss-kurir-otonom",
+      phaseId: "phase-0",
+      order: 5,
       title: "Boss Fase 0: Kurir Lab Otonom",
-      subtitle: "Gabungkan urutan langkah dan pola berulang menembus labirin.",
+      subtitle: "Pecah rute labirin (dekomposisi) dan gabungkan urutan + pengulangan.",
       isBoss: true,
-      xpReward: 80,
+      xpReward: 85,
       badgeCode: "logic-initiate",
       badgeName: "Logic Initiate",
       mode: "blockly",
       visualizer: "drone-grid",
       pedagogy: {
         analogy:
-          "Sekarang kamu adalah kepala kontrol drone. Pecah rute berbelok-belok menjadi beberapa bagian kecil (*dekomposisi*), lalu susun bloknya!",
+          "Sebagai kepala kontrol drone, pecah rute berbelok-belok menjadi segmen-segmen kecil (*dekomposisi*), lalu susun bloknya satu per satu!",
         experimentGuide:
-          "Arahkan drone dari (0,0) melewati rintangan menuju titik akhir (4,4).",
+          "Arahkan drone dari (0,0) melewati semua dinding menuju titik akhir (4,4).",
         codeBridge:
-          "Setiap kali kamu menggabungkan pengulangan dan belokan, komputer mengeksekusi rencana algoritmamu secara presisi.",
+          "Dekomposisi masalah besar menjadi sub-langkah kecil adalah keterampilan utama programmer hingga proyek AI skala besar.",
         challengePrompt:
           "Capai titik (4, 4) tanpa menabrak satu pun dinding labirin.",
       },
       hints: [
-        "Coba maju ke kanan dulu sampai mentok di (4, 0) atau turun dulu menghindari blok.",
+        "Bagi jalur menjadi 4 segmen lurus yang dipisahkan belokan.",
         "Jalur aman: Maju 2x → Belok Kanan → Maju 2x → Belok Kiri → Maju 2x → Belok Kanan → Maju 2x.",
-        "Gunakan blok Ulangi agar susunan lebih ringkas.",
+        "Kamu bisa memakai blok Ulangi 2x di setiap segmen lurus.",
       ],
-      starterCode: `drone.maju()
+      starterCode: `# Dekomposisi rute menuju (4, 4)
+drone.maju()
+`,
+      solutionCode: `drone.maju()
 drone.maju()
 drone.belok_kanan()
 drone.maju()

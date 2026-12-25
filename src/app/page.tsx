@@ -182,12 +182,12 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Pratinjau 8 Fase Kurikulum */}
+        {/* Pratinjau 9 Fase Kurikulum */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold">
-                Kurikulum Lengkap 8 Fase (Non-IT → AI)
+                Kurikulum Lengkap {CURRICULUM_PHASES.length} Fase (Non-IT → AI)
               </h2>
               <p className="text-sm text-[#526075] dark:text-[#94A3B8]">
                 Terstruktur berurutan dari logika visual hingga membangun model Machine &amp; Deep Learning.

@@ -6,6 +6,7 @@ import { phase4 } from "./phase-4";
 import { phase5 } from "./phase-5";
 import { phase6 } from "./phase-6";
 import { phase7 } from "./phase-7";
+import { phase8 } from "./phase-8";
 import { LESSON_CONTENT_PART_1 } from "./lesson-content-1";
 import { LESSON_CONTENT_PART_2 } from "./lesson-content-2";
 import type { Lesson, Phase } from "@/types/curriculum";
@@ -38,6 +39,7 @@ export const CURRICULUM_PHASES: Phase[] = [
   enrichPhase(phase5),
   enrichPhase(phase6),
   enrichPhase(phase7),
+  enrichPhase(phase8),
 ];
 
 export const ALL_LESSONS: Lesson[] = CURRICULUM_PHASES.flatMap((p) => p.lessons);

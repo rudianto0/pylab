@@ -22,13 +22,13 @@ export default function RoadmapPage() {
             Skill Tree &amp; Roadmap Belajar
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Ikuti berurutan dari Fase 0 (Non-IT) hingga Fase 7 (Deep Learning), atau buka fase tertentu jika sudah menguasai dasarnya.
+            Ikuti berurutan dari Fase 0 (Non-IT) hingga Fase {CURRICULUM_PHASES.length - 1} (Arsitektur Modern &amp; Capstone), atau buka fase tertentu jika sudah menguasai dasarnya.
           </p>
         </div>
 
         <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
           <Award className="w-4 h-4" />
-          Badge Terkumpul: {mounted ? earnedBadges.length : 0} / 8
+          Badge Terkumpul: {mounted ? earnedBadges.length : 0} / {CURRICULUM_PHASES.length}
         </div>
       </div>
 

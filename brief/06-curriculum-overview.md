@@ -1,39 +1,42 @@
-# 06 — Curriculum Overview & Roadmap (Non-IT → ML & Deep Learning)
+# 06 — Curriculum Overview & Roadmap (Non-IT → Practical ML & Deep Learning)
 
-## 1. Filosofi Desain Kurikulum
-Kurikulum **LearnPy Lab** dirancang khusus agar seseorang yang **sama sekali belum pernah coding (non-IT)** dapat berkembang secara sistematis hingga memahami dan membangun sistem **Machine Learning & Deep Learning**.
+## 1. Filosofi Desain Kurikulum (Strict & Zero-Blocker)
+Kurikulum **LearnPy Lab** dirancang ulang agar pemula **non-IT** berkembang secara bertahap hingga mampu memahami, melatih, mendiagnosis, dan membangun sistem **Machine Learning & Deep Learning** tanpa *cliff-edge* (lompatan konsep) dan tanpa *illusion of competence*.
 
-Kunci keberhasilannya adalah **tidak ada lompatan konsep**:
-- Logika dibangun dulu sebelum sintaks (Fase 0–1).
-- Fundamental Python & Algoritma dikuatkan sebelum menyentuh library AI (Fase 2–3).
-- Matematika AI diajarkan secara **visual & intuitif** bersamaan dengan Python lanjutan (Fase 4).
-- Data Science, Machine Learning, hingga Deep Learning dibangun dari pemahaman prinsip kerja (*from scratch*) sebelum memakai library modern (Fase 5–7).
-
----
-
-## 2. Peta Jalan 8 Fase
-
-| Fase | Judul | Mode Belajar Utama | Fokus & Hasil Akhir | Detail Brief |
-| :--- | :--- | :--- | :--- | :--- |
-| **Fase 0** | Berpikir Komputasional & Logika | 100% Blok Visual & Simulasi | Cara berpikir terstruktur, urutan, pola, logika Boolean & gerbang logika. | [phase-0](./curriculum/phase-0-computational-thinking.md) |
-| **Fase 1** | Algoritma Dasar & Flowchart | Blok + Flowchart + Live Python Preview | Variabel, percabangan, perulangan, tracing memori, pola algoritma inti. | [phase-1](./curriculum/phase-1-algorithms-and-flowchart.md) |
-| **Fase 2** | Fundamental Python Kuat | Hybrid (Blok ↔ Kode) → Code Puzzle → Python | Sintaks Python, struktur data bawaan, fungsi, error handling, modularisasi. | [phase-2](./curriculum/phase-2-python-fundamentals.md) |
-| **Fase 3** | Struktur Data, Algoritma & Problem Solving | Full Python + Algorithm Visualizer | Big-O, Searching, Sorting, Stack/Queue, Rekursi, Tree/Graph, Greedy & DP dasar. | [phase-3](./curriculum/phase-3-dsa-and-problem-solving.md) |
-| **Fase 4** | Python Lanjut & Matematika Visual untuk AI | Pythonic Lab + Interactive Math Visualizer | OOP, Comprehension, Generator + Vektor/Matriks, Statistika, Probabilitas, & Gradient Descent visual. | [phase-4](./curriculum/phase-4-advanced-python-and-ai-math.md) |
-| **Fase 5** | Data Science & Scientific Python | Pyodide Lab (NumPy, Pandas, Grafik) | Komputasi vektor NumPy, olah & bersihkan data Pandas, EDA visual. | [phase-5](./curriculum/phase-5-data-science-python.md) |
-| **Fase 6** | Machine Learning Fundamental | Interactive ML Sandbox + Scikit-Learn | Regresi, Klasifikasi, Clustering, Evaluasi, Overfitting, Feature Engineering & Pipeline. | [phase-6](./curriculum/phase-6-machine-learning.md) |
-| **Fase 7** | Deep Learning Fundamental & Capstone | Visual NN Lab + NumPy-from-Scratch + PyTorch/Colab | Neuron, MLP, Backpropagation dari nol, Optimizer, CNN, RNN, Attention/Transformer, & Proyek Akhir. | [phase-7](./curriculum/phase-7-deep-learning-and-capstone.md) |
+Prinsip inti yang ditegakkan:
+1. **Proporsi Terbalik Diperbaiki:** Matematika AI, Data Wrangling/EDA, Machine Learning, dan Deep Learning mendapat porsi modul paling banyak — bukan paling sedikit.
+2. **Tidak Ada Kunci Jawaban di `starterCode`:** Setiap modul praktik menggunakan `# TODO` terpandu, *Code Puzzle*, atau *Bug Hunter*. Learner wajib berpikir dan menulis logika sebelum lolos `testCases`.
+3. **Logika & Tracing Dulu Sebelum Library:** Fundamental Python, *aliasing vs copy*, `try/except`, dan pola `.fit()/.predict()` dibangun sebelum masuk ke `numpy`, `pandas`, `scikit-learn`, dan `PyTorch`.
+4. **Applied DSA untuk AI (Bukan Competitive Programming):** Fase 3 difokuskan pada Big-O intuitif, hash lookup (`dict`/`set`), rekursi + Call Stack, dan Tree/DAG/Graph (jembatan ke Decision Tree & Computational Graph).
+5. **Real-World ML/DL Reality:** Wajib mencakup *Data Leakage*, *Feature Scaling*, *Precision/Recall/F1/ROC-AUC*, *Class Imbalance*, *GBDT/Boosting*, *Cross-Validation & Pipeline*, *Overfit-1-Batch debugging*, *PyTorch Training Loop*, *Transfer Learning*, dan *Self-Attention lengkap (`Q, K, V`)*.
 
 ---
 
-## 3. Struktur Wajib 3 Tahap per Modul & Aturan Transisi
-- **Alur Wajib Setiap Modul (*Read → Quiz → Practice*):**
-  1. **Materi Bacaan:** Setiap modul wajib memiliki bahan bacaan komprehensif (penjelasan konsep, analogi, contoh, dan rangkuman poin kunci) sebelum pengguna masuk ke latihan.
-  2. **Kuis Pilihan Ganda:** Soal pilihan ganda interaktif dengan pembahasan untuk menguji pemahaman bacaan (harus lulus agar Tahap Praktik terbuka).
-  3. **Lab Praktik Interaktif:** Praktik langsung sesuai mode fase (Blok, Flowchart, Code Puzzle, Bug Hunter, Visualizer, Python/ML/DL).
-- **Progresif Terbuka Fleksibel:** Secara default, pengguna diarahkan mengikuti urutan Fase 0 → Fase 7 agar fondasi kuat. Namun, tersedia tombol **"Skip / Uji Penempatan"** di tiap fase bagi pengguna yang sudah punya dasar tertentu agar tidak merasa terkekang.
-- **Gradual Release of Scaffolding:**
-  - Fase 0: **100% Visual/Blok** (nol ketik kode).
-  - Fase 1: **80% Blok/Flowchart, 20% Preview Python** (hanya melihat & memahami).
-  - Fase 2: **40% Blok/Code Puzzle, 60% Ketik Python**.
-  - Fase 3–7: **Full Python + Visual Lab Interaktif**.
+## 2. Peta Jalan 9 Fase (Fase 0 → Fase 8)
+
+| Fase | Judul | Mode Belajar Utama | Fokus & Hasil Akhir |
+| :--- | :--- | :--- | :--- |
+| **Fase 0** | Berpikir Komputasional & Logika | Blok Visual & Simulasi Sirkuit | Sequence, pola berulang, operator perbandingan, dan logika Boolean (`AND`/`OR`/`NOT`). |
+| **Fase 1** | Algoritma Dasar & Flowchart | Flowchart + Memory Trace + Hybrid Python | Variabel, aritmetika (`//`, `%`), percabangan, `for`, `while` (+ infinite loop), `nested loop` & akumulator. |
+| **Fase 2** | Fundamental Python & Debugging | Code Puzzle + Bug Hunter + Python | String & slicing, List/Tuple & *aliasing vs copy*, Dict/Set, Fungsi & Scope, `try/except`, File/JSON. |
+| **Fase 3** | Applied Problem Solving (Jembatan AI) | Python + Sorting & Graph Visualizer | Big-O intuitif, Binary Search & Hash Lookup, Rekursi & Call Stack + Memoization, Tree/DAG & BFS/DFS. |
+| **Fase 4** | Python untuk AI & Matematika Visual | Pythonic Lab + Math Visualizer | OOP `.fit()/.predict()`, Comprehension & Generator (`yield`), Vektor/Matriks & *shape*, Statistika & Outlier, Probabilitas & Bayes, Turunan/Chain Rule & Gradient Descent. |
+| **Fase 5** | Data Wrangling & EDA Nyata | Pyodide Lab (NumPy & Pandas) | NumPy `shape`/`axis`/`broadcasting`/`@`, Pandas CSV/`.loc`/cleaning/`groupby`/`merge`/encoding, dan EDA visual. |
+| **Fase 6** | Machine Learning Fundamental & Praktis | Interactive ML Sandbox + Scikit-Learn | Data split & Data Leakage, Linear Regression *from scratch* & metrik (MAE/MSE/RMSE/R²), Bias-Variance & Regularisasi L1/L2, Logistic Regression & Sigmoid, Feature Scaling & KNN, Confusion Matrix/Precision/Recall/F1/ROC-AUC/Threshold, Decision Tree/Random Forest/GBDT, K-Means & PCA, Pipeline & Cross-Validation. |
+| **Fase 7** | Deep Learning Fundamentals (NumPy → PyTorch) | Visual NN Lab + NumPy + PyTorch Guide | Perceptron/XOR & Aktivasi (ReLU/Sigmoid/Tanh/Softmax), Loss (BCE/CE) & Chain Rule Backprop, MiniNeuralNet *from scratch*, Optimizer & Regularisasi DL (SGD/Momentum/Adam, Dropout, BatchNorm, Early Stopping), Debugging DL, dan Transisi PyTorch (`nn.Module`, `DataLoader`, Training Loop). |
+| **Fase 8** | Arsitektur Modern & Capstone Industri | Visual Lab + NumPy + Colab Export (PyTorch) | CNN lengkap (channel, stride, padding, pooling & Transfer Learning), NLP Sekuensial (Tokenization, Embedding, RNN/LSTM), Self-Attention lengkap (`Q, K, V`, masking, Multi-Head), Workflow Notebook/Colab & Ekspor PyTorch Capstone. |
+
+---
+
+## 3. Struktur Wajib 3 Tahap per Modul (*Read → Quiz → Practice*)
+1. **Materi Bacaan:** Ringkasan konsep, penjelasan bertahap dengan contoh kode nyata, dan poin kunci (*key takeaways*).
+2. **Kuis Analitis (min. 2–3 soal):** Menguji pemahaman alasan (*mengapa*), prediksi output, dan deteksi kesalahan umum — bukan sekadar hafalan definisi.
+3. **Lab Praktik Interaktif:** Wajib mengisi `# TODO`, memperbaiki bug (*Bug Hunter*), menyusun *Code Puzzle*, atau mengarahkan simulasi visual sebelum `testCases` bernilai lulus.
+
+---
+
+## 4. Transisi & Scaffolding
+- **Fase 0:** 100% visual/blok + simulasi sirkuit Boolean (tanpa sintaks berat).
+- **Fase 1:** Transisi bertahap ke Python dengan *Memory Trace* dan *Flowchart Builder*.
+- **Fase 2–3:** *Code Puzzle*, *Bug Hunter*, dan Python murni terstruktur.
+- **Fase 4–8:** Full Python + Pyodide (`numpy`, `pandas`, `scikit-learn`) + Visual Sandbox interaktif + Ekspor Google Colab (`.ipynb`) berisi template **PyTorch nyata**.

@@ -82,14 +82,15 @@ interface LabState {
 }
 
 export function getLabRank(xp: number): { title: string; nextXp: number } {
-  if (xp >= 2400) return { title: "Deep Learning Pioneer", nextXp: 3000 };
-  if (xp >= 1800) return { title: "ML Engineer", nextXp: 2400 };
-  if (xp >= 1300) return { title: "Data Explorer", nextXp: 1800 };
-  if (xp >= 900) return { title: "AI Mathematician", nextXp: 1300 };
-  if (xp >= 550) return { title: "Problem Solver", nextXp: 900 };
-  if (xp >= 300) return { title: "Python Builder", nextXp: 550 };
-  if (xp >= 120) return { title: "Algorithm Architect", nextXp: 300 };
-  return { title: "Logic Initiate", nextXp: 120 };
+  if (xp >= 3400) return { title: "Deep Learning Pioneer", nextXp: 4200 };
+  if (xp >= 2800) return { title: "DL Builder", nextXp: 3400 };
+  if (xp >= 2000) return { title: "ML Engineer", nextXp: 2800 };
+  if (xp >= 1500) return { title: "Data Explorer", nextXp: 2000 };
+  if (xp >= 1000) return { title: "AI Mathematician", nextXp: 1500 };
+  if (xp >= 650) return { title: "Problem Solver", nextXp: 1000 };
+  if (xp >= 350) return { title: "Python Builder", nextXp: 650 };
+  if (xp >= 140) return { title: "Algorithm Architect", nextXp: 350 };
+  return { title: "Logic Initiate", nextXp: 140 };
 }
 
 export const useLabStore = create<LabState>()(

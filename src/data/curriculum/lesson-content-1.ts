@@ -13,199 +13,227 @@ export const LESSON_CONTENT_PART_1: Record<string, LessonSupplementalContent> = 
       sections: [
         {
           heading: "Apa itu Algoritma & Sequence?",
-          body: "Algoritma adalah daftar langkah-langkah yang jelas dan berurutan untuk menyelesaikan suatu masalah. Dalam pemrograman, urutan instruksi dari baris pertama ke baris berikutnya disebut Sequence.",
+          body: "Algoritma adalah daftar langkah-langkah yang jelas dan berurutan untuk menyelesaikan suatu masalah. Dalam pemrograman, urutan eksekusi dari baris pertama ke baris berikutnya disebut Sequence.",
         },
         {
           heading: "Mengapa Urutan Sangat Penting?",
-          body: "Bayangkan menyuruh robot membuat teh: jika kamu menyuruh 'tuang air' sebelum 'ambil gelas', airnya pasti tumpah. Komputer bekerja dengan cara yang sama—ia sangat patuh dan literal.",
-          codeExample: `# Urutan eksekusi: baris 1 -> baris 2 -> baris 3
+          body: "Jika kamu menyuruh robot 'tuang air' sebelum 'ambil gelas', air akan tumpah. Di Python, satu baris yang tertukar dapat mengubah hasil akhir secara total.",
+          codeExample: `# Urutan eksekusi: baris 1 -> 2 -> 3
 drone.maju()
 drone.belok_kanan()
 drone.maju()`,
         },
       ],
       keyTakeaways: [
-        "Algoritma adalah urutan langkah logis untuk menyelesaikan masalah.",
-        "Komputer membaca perintah secara berurutan dari atas ke bawah.",
-        "Kesalahan urutan langkah akan menghasilkan output yang keliru.",
+        "Algoritma adalah urutan langkah logis dan literal.",
+        "Komputer selalu mengeksekusi baris dari atas ke bawah.",
+        "Urutan perintah yang salah menghasilkan output yang salah meski perintahnya sama.",
       ],
     },
     quiz: [
       {
         id: "q-01-1",
-        question: "Bagaimana cara komputer membaca dan menjalankan instruksi program?",
+        question: "Bagaimana komputer membaca dan menjalankan instruksi program secara default?",
         options: [
-          "Secara acak sesuai keinginan komputer",
+          "Secara acak sesuai konteks kalimat",
           "Berurutan dari atas ke bawah (Sequence)",
-          "Dari baris paling bawah ke atas",
+          "Dari baris paling pendek ke paling panjang",
         ],
         correctIndex: 1,
-        explanation: "Komputer selalu mengeksekusi instruksi secara berurutan dari atas ke bawah.",
+        explanation: "Komputer mengeksekusi perintah secara sekuensial dari atas ke bawah.",
       },
       {
         id: "q-01-2",
-        question: "Jika drone menghadap ke kanan di (0,0), lalu menjalankan `maju()`, di mana posisinya sekarang?",
-        options: ["(1, 0)", "(0, 1)", "(0, 0)"],
-        correctIndex: 0,
-        explanation: "Maju ke arah kanan menambah koordinat X sebesar 1, menjadi (1, 0).",
+        question: "Drone di (0,0) menghadap kanan. Jika menjalankan `maju()`, `belok_kanan()`, `maju()`, di mana posisinya?",
+        options: ["(1, 0)", "(1, 1)", "(0, 1)"],
+        correctIndex: 1,
+        explanation: "Maju pertama → (1,0), belok kanan menghadap bawah (+Y), maju kedua → (1,1).",
       },
     ],
   },
   "0-2-pengenalan-pola": {
     readingMaterial: {
       summary:
-        "Daripada menulis perintah yang sama berulang-ulang, programmer mengenali pola yang berulang lalu membungkusnya ke dalam perulangan (Loop).",
+        "Daripada menulis perintah identik berulang-ulang, programmer mengenali pola berulang lalu membungkusnya ke dalam perulangan (Loop).",
       sections: [
         {
-          heading: "Pattern Recognition (Pengenalan Pola)",
-          body: "Saat melihat perintah `maju()` ditulis 5 kali berturut-turut, mata kita melihat pola berulang. Di dunia pemrograman, kita menyederhanakannya dengan perintah Ulangi (Loop).",
-          codeExample: `# Tanpa pola (panjang):
-drone.maju()
-drone.maju()
-drone.maju()
-drone.maju()
-
-# Dengan pola (ringkas):
+          heading: "Pattern Recognition & Abstraksi",
+          body: "Saat melihat `maju()` berulang 4 kali, kita mengabstraksinya menjadi satu blok `Ulangi 4x`. Kode menjadi lebih ringkas, mudah dibaca, dan lebih kecil risiko salah ketik.",
+          codeExample: `# Ringkas dengan pola berulang:
 for _ in range(4):
     drone.maju()`,
         },
       ],
       keyTakeaways: [
-        "Pengenalan pola membantu kode lebih singkat dan mudah dibaca.",
-        "`for _ in range(4):` berarti mengulang blok di dalamnya sebanyak 4 kali.",
+        "Pengenalan pola memangkas duplikasi langkah.",
+        "`for _ in range(n):` mengulang blok di dalamnya tepat `n` kali.",
       ],
     },
     quiz: [
       {
         id: "q-02-1",
-        question: "Mengapa kita perlu mengenali pola berulang sebelum menulis program?",
+        question: "Manfaat utama mengenali pola berulang dalam algoritma adalah...",
         options: [
-          "Agar kode lebih ringkas dan tidak perlu menulis perintah sama berkali-kali",
-          "Agar program berjalan lebih lambat",
-          "Agar komputer bingung membaca kode",
+          "Agar komputer bekerja lebih lambat namun teliti",
+          "Agar kode lebih ringkas, mudah dirawat, dan minim duplikasi",
+          "Agar kita tidak perlu menentukan tujuan akhir",
         ],
-        correctIndex: 0,
-        explanation: "Mengenali pola memungkinkan kita memakai Loop sehingga kode jauh lebih efisien.",
+        correctIndex: 1,
+        explanation: "Pola berulang memungkinkan abstraksi menggunakan loop.",
       },
       {
         id: "q-02-2",
-        question: "Berapa kali `drone.maju()` dijalankan pada `for _ in range(5):`?",
+        question: "Berapa kali perintah di dalam `for _ in range(5):` dijalankan?",
         options: ["4 kali", "5 kali", "6 kali"],
         correctIndex: 1,
-        explanation: "`range(5)` mengulang tepat sebanyak 5 kali.",
+        explanation: "`range(5)` menghasilkan 5 iterasi (0, 1, 2, 3, 4).",
       },
     ],
   },
-  "0-3-gerbang-logika-boolean": {
+  "0-3-operator-perbandingan": {
     readingMaterial: {
       summary:
-        "Di balik semua kecerdasan komputer, hanya ada dua nilai dasar: Benar (True) dan Salah (False). Nilai ini disebut tipe data Boolean.",
+        "Operator perbandingan membandingkan dua nilai dan selalu menghasilkan nilai Boolean (`True` atau `False`).",
       sections: [
         {
-          heading: "Operator Logika: AND, OR, NOT",
-          body: "`and` bernilai True hanya jika KEDUA syarat True. `or` bernilai True jika SALAH SATU syarat True. `not` membalikkan nilai (True jadi False, False jadi True).",
-          codeExample: `punya_kartu = True
-pin_benar = False
-
-print(punya_kartu and pin_benar)  # False
-print(punya_kartu or pin_benar)   # True
-print(not pin_benar)              # True`,
+          heading: "6 Operator Perbandingan Wajib",
+          body: "Gunakan `==` (sama dengan — dua tanda sama dengan!), `!=` (tidak sama dengan), `<`, `>`, `<=`, dan `>=`. Jangan tertukar antara `=` (simpan ke variabel) dan `==` (bandingkan nilai).",
+          codeExample: `skor = 82
+print(skor >= 75)   # True
+print(skor == 100)  # False
+print(skor != 0)    # True`,
         },
       ],
       keyTakeaways: [
-        "Boolean hanya memiliki 2 nilai: `True` dan `False`.",
-        "`and` butuh semua kondisi benar; `or` cukup salah satu benar; `not` membalikkan nilai.",
+        "Hasil perbandingan selalu bertipe Boolean: `True` atau `False`.",
+        "`=` untuk assignment; `==` untuk perbandingan kesetaraan.",
       ],
     },
     quiz: [
       {
         id: "q-03-1",
-        question: "Apa hasil dari `True and False` di Python?",
-        options: ["True", "False", "Error"],
+        question: "Apa hasil ekspresi `15 != 15` di Python?",
+        options: ["True", "False", "15"],
         correctIndex: 1,
-        explanation: "Operator `and` hanya menghasilkan `True` jika kedua sisinya `True`.",
+        explanation: "`!=` artinya 'tidak sama dengan'. Karena 15 sama dengan 15, hasilnya `False`.",
       },
       {
         id: "q-03-2",
-        question: "Apa hasil dari `not False`?",
-        options: ["True", "False", "None"],
-        correctIndex: 0,
-        explanation: "Operator `not` membalikkan `False` menjadi `True`.",
+        question: "Operator mana yang benar untuk mengecek apakah variabel `x` bernilai sama dengan 10?",
+        options: ["x = 10", "x == 10", "x equals 10"],
+        correctIndex: 1,
+        explanation: "`==` membandingkan nilai, sedangkan `=` menyimpan nilai ke variabel.",
       },
     ],
   },
-  "0-4-boss-kurir-otonom": {
+  "0-4-gerbang-logika-boolean": {
     readingMaterial: {
       summary:
-        "Dekomposisi adalah teknik memecah masalah besar yang rumit menjadi bagian-bagian kecil yang mudah diselesaikan satu per satu.",
+        "Operator logika (`and`, `or`, `not`) menggabungkan beberapa ekspresi Boolean menjadi aturan keputusan yang presisi.",
       sections: [
         {
-          heading: "Strategi Menembus Labirin",
-          body: "Saat menghadapi rute berliku, jangan langsung panik. Bagi perjalanan menjadi segmen-segmen kecil: Segmen 1 (lurus ke kanan) → Belok → Segmen 2 (turun), dan seterusnya.",
+          heading: "Tabel Kebenaran & Prioritas",
+          body: "`and` bernilai `True` hanya jika SEMUA sisi `True`. `or` bernilai `True` jika MINIMAL SATU sisi `True`. `not` membalikkan nilai. Gunakan tanda kurung `()` agar urutan evaluasi tidak membingungkan.",
+          codeExample: `akses = (punya_kartu and pin_benar) or adalah_admin
+alarm_mati = not bahaya`,
         },
       ],
       keyTakeaways: [
-        "Pecah masalah besar menjadi sub-masalah kecil (Dekomposisi).",
-        "Gabungkan Sequence, Belokan, dan Pengulangan untuk menyelesaikan Boss Labirin.",
+        "`and` menuntut semua kondisi terpenuhi.",
+        "`or` cukup salah satu kondisi terpenuhi.",
+        "Gunakan tanda kurung saat mencampur `and` dan `or`.",
       ],
     },
     quiz: [
       {
         id: "q-04-1",
-        question: "Apa arti Dekomposisi dalam berpikir komputasional?",
-        options: [
-          "Menghapus semua kode yang error",
-          "Memecah masalah besar menjadi bagian-bagian kecil yang lebih mudah dikelola",
-          "Menjalankan program tanpa rencana",
-        ],
+        question: "Apa hasil dari `(True and False) or True`?",
+        options: ["True", "False", "Error"],
+        correctIndex: 0,
+        explanation: "`True and False` menghasilkan `False`, lalu `False or True` menghasilkan `True`.",
+      },
+      {
+        id: "q-04-2",
+        question: "Jika `bahaya = True`, apa nilai `not bahaya`?",
+        options: ["True", "False", "None"],
         correctIndex: 1,
-        explanation: "Dekomposisi memecah masalah kompleks menjadi sub-masalah kecil.",
+        explanation: "Operator `not` membalik nilai Boolean `True` menjadi `False`.",
       },
     ],
   },
-  "1-1-variabel-kotak-memori": {
+  "0-5-boss-kurir-otonom": {
     readingMaterial: {
       summary:
-        "Variabel adalah wadah bernama di memori komputer untuk menyimpan data yang bisa dibaca dan diubah kapan saja.",
+        "Dekomposisi memecah masalah besar menjadi sub-masalah kecil yang lebih mudah diuji dan digabungkan kembali.",
       sections: [
         {
-          heading: "Cara Kerja Tanda `=` (Assignment)",
-          body: "Dalam matematika, `x = x + 5` terasa aneh. Tapi di pemrograman, `=` artinya 'simpan nilai di kanan ke dalam loker di kiri'. Jadi `energi = energi + 20` berarti ambil nilai energi lama, tambah 20, lalu simpan kembali.",
-          codeExample: `energi = 100
-energi = energi - 35  # Sekarang 65
-energi = energi + 20  # Sekarang 85`,
+          heading: "Strategi Memecah Labirin",
+          body: "Alih-alih memikirkan seluruh rute sekaligus, pecah menjadi segmen lurus → belok → segmen lurus berikutnya. Di setiap proyek software maupun AI, masalah besar selalu dipecah jadi komponen kecil.",
         },
       ],
       keyTakeaways: [
-        "Variabel menyimpan data di memori dengan nama tertentu.",
-        "Tanda `=` mengisi/memperbarui nilai variabel dari kanan ke kiri.",
+        "Dekomposisi mengurangi beban kognitif pada masalah kompleks.",
+        "Gabungkan urutan, belokan, dan pengulangan untuk menyelesaikan Boss Labirin.",
+      ],
+    },
+    quiz: [
+      {
+        id: "q-05-1",
+        question: "Mengapa dekomposisi penting sebelum mulai menulis program besar?",
+        options: [
+          "Memudahkan penyelesaian dan pengujian tiap bagian kecil secara terpisah",
+          "Agar program tidak membutuhkan input",
+          "Agar semua kode berada di satu baris",
+        ],
+        correctIndex: 0,
+        explanation: "Sub-masalah kecil jauh lebih mudah dirancang, dites, dan di-debug.",
+      },
+    ],
+  },
+  "1-1-variabel-dan-aritmetika": {
+    readingMaterial: {
+      summary:
+        "Variabel menyimpan nilai di memori. Selain `+`, `-`, `*`, `/`, Python punya operator penting `//` (pembagian bulat), `%` (modulo/sisa bagi), dan `**` (pangkat).",
+      sections: [
+        {
+          heading: "Assignment & Operator Pembagian",
+          body: "`/` selalu menghasilkan desimal (`float`). `//` membulatkan ke bawah menjadi bilangan bulat (`int`), dan `%` mengambil sisanya — sangat berguna untuk menentukan genap/ganjil dan membagi batch dataset.",
+          codeExample: `print(10 / 3)   # 3.3333...
+print(10 // 3)  # 3
+print(10 % 3)   # 1
+print(2 ** 4)   # 16`,
+        },
+      ],
+      keyTakeaways: [
+        "`x = x + 5` memperbarui isi variabel `x` berdasarkan nilai lamanya.",
+        "`//` adalah hasil bagi bulat; `%` adalah sisa bagi.",
       ],
     },
     quiz: [
       {
         id: "q-11-1",
-        question: "Jika `skor = 10`, lalu kita tulis `skor = skor + 5`, berapakah nilai `skor` sekarang?",
-        options: ["10", "5", "15"],
-        correctIndex: 2,
-        explanation: "Nilai lama (10) ditambah 5 lalu disimpan kembali ke variabel `skor` menjadi 15.",
+        question: "Berapa hasil dari `100 // 32` dan `100 % 32` secara berurutan?",
+        options: ["3 dan 4", "3.125 dan 4", "4 dan 3"],
+        correctIndex: 0,
+        explanation: "32 × 3 = 96, sehingga hasil bagi bulatnya `3` dan sisanya `100 - 96 = 4`.",
       },
       {
         id: "q-11-2",
-        question: "Manakah nama variabel yang valid di Python?",
-        options: ["total_skor", "total skor", "1skor"],
-        correctIndex: 0,
-        explanation: "Nama variabel tidak boleh mengandung spasi atau diawali angka.",
+        question: "Jika `energi = 100`, lalu `energi = energi - 35`, nilai `energi` sekarang adalah...",
+        options: ["35", "65", "135"],
+        correctIndex: 1,
+        explanation: "Nilai kanan dievaluasi dulu (`100 - 35 = 65`), lalu disimpan kembali ke `energi`.",
       },
     ],
   },
   "1-2-flowchart-builder": {
     readingMaterial: {
       summary:
-        "Flowchart adalah peta visual alur program yang membantu kita melihat ke mana program bercabang sebelum menulis kode.",
+        "Flowchart memvisualisasikan jalur keputusan program menggunakan simbol standar sebelum kita mengetik kode Python.",
       sections: [
         {
-          heading: "Simbol Utama Flowchart",
-          body: "Oval menandai Start/End, Persegi panjang menandai Proses/Perhitungan, dan Belah Ketupat (Decision) menandai percabangan Ya/Tidak (`if/else`).",
+          heading: "Dari Simbol ke Kode Python",
+          body: "Oval = Start/End, Persegi panjang = Proses, dan Belah ketupat = Decision (`if/else`). Selalu periksa kedua cabang Ya dan Tidak agar tidak ada kasus yang terlewat.",
           codeExample: `if total >= 100000:
     diskon = 15000
 else:
@@ -213,33 +241,37 @@ else:
         },
       ],
       keyTakeaways: [
-        "Belah ketupat pada Flowchart merepresentasikan kondisi `if / else`.",
-        "Flowchart memudahkan pengecekan alur logika sebelum coding.",
+        "Belah ketupat pada Flowchart diterjemahkan menjadi `if / else`.",
+        "Uji flowchart dengan nilai batas (misal tepat 100000 dan 99999).",
       ],
     },
     quiz: [
       {
         id: "q-12-1",
-        question: "Simbol Flowchart berbentuk belah ketupat digunakan untuk apa?",
-        options: [
-          "Memulai program",
-          "Mengambil keputusan / kondisi (Ya atau Tidak)",
-          "Menampilkan hasil ke layar",
-        ],
+        question: "Simbol belah ketupat pada flowchart berpadanan dengan sintaks Python apa?",
+        options: ["print()", "if / else", "for"],
         correctIndex: 1,
-        explanation: "Simbol Decision (belah ketupat) menentukan cabang alur berdasarkan kondisi.",
+        explanation: "Belah ketupat menyatakan percabangan kondisi Ya/Tidak.",
+      },
+      {
+        id: "q-12-2",
+        question: "Jika `total = 100000` dan syaratnya `if total >= 100000:`, apakah cabang `diskon = 15000` dijalankan?",
+        options: ["Ya, karena >= mencakup sama dengan", "Tidak, harus lebih dari 100000", "Error"],
+        correctIndex: 0,
+        explanation: "Operator `>=` bernilai True saat kiri lebih besar ATAU sama dengan kanan.",
       },
     ],
   },
   "1-3-percabangan-keputusan": {
     readingMaterial: {
       summary:
-        "Dengan `if`, `elif`, dan `else`, program bisa memilih jalur eksekusi yang berbeda tergantung kondisi data.",
+        "Urutan cabang `if / elif / else` sangat menentukan kebenaran program karena Python berhenti di kondisi pertama yang bernilai `True`.",
       sections: [
         {
-          heading: "Aturan Penting: Urutan Pengecekan",
-          body: "Python mengecek kondisi dari atas ke bawah dan langsung berhenti di cabang pertama yang bernilai True. Jika kamu mengecek `nilai >= 75` sebelum `nilai >= 90`, maka nilai 92 akan terjebak di cabang `>= 75`!",
-          codeExample: `if nilai >= 90:
+          heading: "Kesalahan Klasik: Kondisi Umum di Atas",
+          body: "Jika kamu menulis `if nilai >= 75:` sebelum `elif nilai >= 90:`, maka angka 92 langsung masuk cabang pertama (`>= 75`) dan tidak pernah mencapai `>= 90`!",
+          codeExample: `# Urutan BENAR: spesifik/ketat dulu
+if nilai >= 90:
     grade = "A"
 elif nilai >= 75:
     grade = "B"
@@ -248,220 +280,432 @@ else:
         },
       ],
       keyTakeaways: [
-        "Selalu urutkan kondisi dari yang paling spesifik/tinggi ke yang lebih umum.",
-        "Hanya satu cabang dalam satu blok `if/elif/else` yang akan dijalankan.",
+        "Urutkan syarat dari yang paling ketat/tinggi ke yang lebih longgar.",
+        "Maksimal hanya 1 cabang dalam satu blok `if/elif/else` yang dieksekusi.",
       ],
     },
     quiz: [
       {
         id: "q-13-1",
-        question: "Pada blok `if / elif / else`, berapa banyak cabang yang akan dijalankan dalam satu kali eksekusi?",
+        question: "Pada blok `if / elif / else`, berapa cabang yang dieksekusi untuk satu nilai input?",
         options: [
-          "Semua cabang yang bernilai True",
-          "Hanya 1 cabang pertama yang bernilai True (atau `else` jika semua False)",
-          "Selalu 2 cabang",
+          "Semua cabang yang True",
+          "Hanya cabang pertama yang True (atau `else` jika semua False)",
+          "Selalu dua cabang",
         ],
         correctIndex: 1,
-        explanation: "Begitu satu kondisi True terpenuhi, sisa `elif` dan `else` dilewati.",
+        explanation: "Python keluar dari blok begitu menemukan satu kondisi True pertama.",
+      },
+      {
+        id: "q-13-2",
+        question: "Jika `if x > 10:` ditaruh di atas `elif x > 50:`, apa output untuk `x = 80`?",
+        options: ["Masuk cabang `x > 50`", "Masuk cabang `x > 10`", "Masuk kedua cabang"],
+        correctIndex: 1,
+        explanation: "80 > 10 sudah True, sehingga cabang `elif x > 50` tidak pernah dicek.",
       },
     ],
   },
-  "1-4-perulangan-for-while": {
+  "1-4-loop-for-dan-while": {
     readingMaterial: {
       summary:
-        "Perulangan (`for` dan `while`) mengotomasi pekerjaan berulang, termasuk pola Akumulator untuk menjumlahkan data.",
+        "`for` mengulang sebanyak koleksi/rentang yang diketahui. `while` terus mengulang selama suatu kondisi masih `True` — karena itu wajib ada perubahan kondisi agar tidak terjadi *infinite loop*.",
       sections: [
         {
-          heading: "Pola Akumulator & Min/Max",
-          body: "Untuk menjumlahkan seluruh isi daftar, siapkan variabel awal `total = 0` di luar loop, lalu tambahkan tiap elemen di dalam loop (`total = total + x`).",
-          codeExample: `total = 0
-for angka in [10, 20, 30]:
-    total = total + angka
-print(total)  # 60`,
+          heading: "Syarat Berhenti pada `while`",
+          body: "Setiap loop `while` harus memperbarui variabel kondisi di dalam badannya sehingga suatu saat kondisi menjadi `False`.",
+          codeExample: `daya = 100
+while daya > 10:
+    daya = daya // 2  # Mendekatkan kondisi ke False`,
         },
       ],
       keyTakeaways: [
-        "`for` cocok untuk mengulang sejumlah item yang sudah jelas.",
-        "Variabel akumulator harus diinisialisasi di luar loop sebelum digunakan.",
+        "Gunakan `for` untuk jumlah iterasi pasti; `while` untuk kondisi dinamis.",
+        "Lupa memperbarui variabel kondisi di `while` menyebabkan *infinite loop*.",
       ],
     },
     quiz: [
       {
         id: "q-14-1",
-        question: "Apa yang terjadi jika `total = 0` diletakkan DI DALAM loop `for`?",
+        question: "Apa penyebab paling umum terjadinya *infinite loop* pada `while`?",
         options: [
-          "Hasilnya tetap benar",
-          "Nilai `total` selalu ter-reset menjadi 0 di setiap putaran loop",
-          "Program menjadi lebih cepat",
+          "Variabel kondisi tidak pernah berubah menuju kondisi berhenti (False)",
+          "Menggunakan operator `//`",
+          "Menulis `print()` di luar loop",
         ],
+        correctIndex: 0,
+        explanation: "Jika kondisi selalu True di setiap iterasi, loop tidak akan pernah berhenti.",
+      },
+      {
+        id: "q-14-2",
+        question: "Mulai dari `daya = 100`, setelah berapa kali `daya = daya // 2` nilai `daya` menjadi `<= 10`?",
+        options: ["3 kali", "4 kali", "5 kali"],
         correctIndex: 1,
-        explanation: "Inisialisasi akumulator wajib di luar loop agar nilainya terus terakumulasi.",
+        explanation: "100 → 50 (1) → 25 (2) → 12 (3) → 6 (4).",
       },
     ],
   },
-  "2-1-code-puzzle-sintaks": {
+  "1-5-boss-nested-loop-akumulator": {
     readingMaterial: {
       summary:
-        "Python menggunakan spasi menjorok (indentasi) sebagai pengganti kurung kurawal `{}` untuk menandai blok kode.",
+        "Empat pola wajib pemula: Counter (hitung), Accumulator (jumlahkan), Min/Max Finder, dan Nested Loop untuk membaca data 2D (baris × kolom).",
       sections: [
         {
-          heading: "Fungsi & Indentasi 4 Spasi",
-          body: "Baris setelah tanda titik dua `:` (seperti `def nama_fungsi():`) wajib menjorok ke kanan (4 spasi). Baris yang kembali rata kiri dianggap berada di luar fungsi.",
-          codeExample: `def sapa(nama):
-    return f"Halo {nama}"  # Di dalam fungsi
-
-print(sapa("Rudi"))        # Di luar fungsi`,
+          heading: "Akumulator & Nested Loop",
+          body: "Selalu inisialisasi `total = 0` di LUAR loop agar tidak ter-reset. Untuk matriks 2D, loop luar memilih baris dan loop dalam memilih setiap elemen di baris tersebut.",
+          codeExample: `total = 0
+for baris in [[1, 2], [3, 4]]:
+    for sel in baris:
+        total += sel  # Hasil: 10`,
         },
       ],
       keyTakeaways: [
-        "Indentasi di Python bersifat wajib dan menentukan struktur blok kode.",
-        "`return` mengembalikan nilai hasil fungsi ke pemanggilnya.",
+        "Inisialisasi akumulator wajib di luar loop.",
+        "Inisialisasi `maksimum` terbaik memakai elemen pertama (`data[0]`), bukan `0` (aman untuk angka negatif!).",
+      ],
+    },
+    quiz: [
+      {
+        id: "q-15-1",
+        question: "Mengapa menginisialisasi `maksimum = data[0]` lebih baik daripada `maksimum = 0`?",
+        options: [
+          "Agar tetap benar jika semua angka di `data` bernilai negatif",
+          "Agar loop menjadi 10x lebih cepat",
+          "Karena Python melarang angka 0",
+        ],
+        correctIndex: 0,
+        explanation: "Jika data berisi `[-5, -2, -9]`, `maksimum = 0` akan salah mengembalikan `0`.",
+      },
+      {
+        id: "q-15-2",
+        question: "Jika `grid` berukuran 3 baris × 4 kolom, berapa kali badan loop terdalam dijalankan?",
+        options: ["7 kali", "12 kali", "3 kali"],
+        correctIndex: 1,
+        explanation: "Nested loop mengeksekusi `3 × 4 = 12` iterasi.",
+      },
+    ],
+  },
+  "2-1-code-puzzle-fungsi": {
+    readingMaterial: {
+      summary:
+        "Python memakai indentasi (4 spasi) untuk menandai blok fungsi `def`, dan kata kunci `return` untuk mengembalikan hasil keluar dari fungsi.",
+      sections: [
+        {
+          heading: "`print()` vs `return`",
+          body: "`print()` hanya mencetak ke layar dan mengembalikan `None`. `return` menyerahkan nilai hasil ke pemanggil sehingga bisa disimpan ke variabel atau diuji dengan `assert`.",
+          codeExample: `def sapa(nama):
+    return f"Halo {nama}"
+
+teks = sapa("Rudi")  # tersimpan di variabel teks`,
+        },
+      ],
+      keyTakeaways: [
+        "Indentasi wajib konsisten (4 spasi) di dalam `def`, `if`, dan `for`.",
+        "Selalu gunakan `return` jika hasil fungsi akan dipakai kembali.",
       ],
     },
     quiz: [
       {
         id: "q-21-1",
-        question: "Apa fungsi utama indentasi (spasi menjorok) di Python?",
+        question: "Apa yang dikembalikan sebuah fungsi Python jika di dalamnya tidak ada perintah `return`?",
+        options: ["0", "False", "None"],
+        correctIndex: 2,
+        explanation: "Secara default fungsi tanpa `return` mengembalikan `None`.",
+      },
+      {
+        id: "q-21-2",
+        question: "Baris kode yang berada rata kiri (indentasi 0) tepat setelah blok `def` dianggap...",
         options: [
-          "Hanya sebagai hiasan agar kode rapi",
-          "Menentukan baris kode mana yang termasuk ke dalam blok `def`, `if`, atau `for`",
-          "Mempercepat koneksi internet",
+          "Masih di dalam fungsi",
+          "Sudah di luar fungsi",
+          "Sebagai komentar",
         ],
         correctIndex: 1,
-        explanation: "Python memakai indentasi untuk mendefinisikan cakupan blok kode.",
+        explanation: "Kembalinya indentasi ke 0 menandakan berakhirnya blok fungsi.",
       },
     ],
   },
-  "2-2-list-tuple-dict-set": {
+  "2-2-string-dan-data-cleaning-awal": {
     readingMaterial: {
       summary:
-        "Python menyediakan 4 struktur data inti: List (berurutan, bisa diubah), Tuple (tetap), Dictionary (kunci-nilai), dan Set (unik tanpa duplikat).",
+        "String di Python bersifat *immutable* — method seperti `.strip()`, `.lower()`, dan `.replace()` selalu mengembalikan string baru.",
       sections: [
         {
-          heading: "Memilih Struktur Data yang Tepat",
-          body: "Gunakan `list` `[1, 2, 3]` untuk daftar berurutan, `dict` `{'nama': 'Adi'}` untuk pencarian berdasarkan kunci, dan `set` `{'ai', 'python'}` untuk membuang data duplikat secara otomatis.",
+          heading: "Merangkai Method (*Method Chaining*)",
+          body: "Kamu dapat membersihkan teks berantakan dalam satu baris terbaca: `teks.strip().lower()`. Untuk memecah teks CSV sederhana menjadi list, gunakan `.split(',')`.",
+          codeExample: `email = "  User@Site.COM  ".strip().lower()
+tags = "ai,python,data".split(",")`,
         },
       ],
       keyTakeaways: [
-        "`set()` otomatis menghilangkan nilai duplikat.",
-        "`dict.get(kunci)` lebih aman daripada `dict[kunci]` karena tidak crash jika kunci tidak ada.",
+        "String tidak berubah di tempat; simpan hasil method ke variabel baru.",
+        "`.split(',')` mengubah string terpisah koma menjadi `list`.",
       ],
     },
     quiz: [
       {
         id: "q-22-1",
-        question: "Berapa panjang `len(set(['a', 'b', 'a', 'c']))`?",
-        options: ["4", "3", "2"],
+        question: "Apa output dari `'  Halo Dunia  '.strip().lower()`?",
+        options: ["'  halo dunia  '", "'halo dunia'", "'HALODUNIA'"],
         correctIndex: 1,
-        explanation: "Set menghapus duplikat `'a'`, sehingga hanya tersisa 3 elemen unik: `'a', 'b', 'c'`.",
+        explanation: "`.strip()` membuang spasi di awal/akhir, lalu `.lower()` mengubah huruf menjadi kecil.",
+      },
+      {
+        id: "q-22-2",
+        question: "Tipe data apa yang dikembalikan oleh `'a,b,c'.split(',')`?",
+        options: ["string", "list", "dictionary"],
+        correctIndex: 1,
+        explanation: "`.split()` selalu mengembalikan `list` berisi potongan string.",
       },
     ],
   },
-  "2-3-boss-budget-analyzer": {
+  "2-3-list-tuple-dan-aliasing": {
     readingMaterial: {
       summary:
-        "Menggabungkan fungsi, perulangan, dan dictionary memungkinkan kita mengolah kumpulan catatan transaksi layaknya aplikasi keuangan mini.",
+        "`list` bersifat *mutable* (bisa diubah), sedangkan `tuple` bersifat *immutable*. Menulis `b = a` pada list membuat **alias** ke objek memori yang sama, bukan salinan.",
       sections: [
         {
-          heading: "Pola Grouping dengan Dictionary",
-          body: "Kita bisa menggunakan `hasil[kat] = hasil.get(kat, 0) + jumlah` untuk menjumlahkan nilai per kategori secara aman tanpa error `KeyError`.",
+          heading: "Bahaya Aliasing & Solusi `.copy()`",
+          body: "Saat memodifikasi `b.append(...)` tanpa `.copy()`, `a` ikut berubah diam-diam. Ini salah satu sumber bug paling menyebalkan dalam preprocessing data!",
+          codeExample: `a = [1, 2, 3]
+b = a.copy()  # Salinan independen
+b.append(99)  # a tetap [1, 2, 3]!`,
         },
       ],
       keyTakeaways: [
-        "`hasil.get(kat, 0)` mengembalikan `0` jika kategori belum pernah tercatat.",
-        "Memecah logika ke dalam fungsi membuat kode mudah diuji dan digunakan ulang.",
+        "Gunakan `.copy()` saat ingin menyalin list tanpa mengubah data asli.",
+        "Gunakan `tuple` untuk data tetap seperti dimensi shape `(baris, kolom)`.",
       ],
     },
     quiz: [
       {
         id: "q-23-1",
-        question: "Apa nilai yang dikembalikan `d.get('makan', 0)` jika kunci `'makan'` belum ada di dictionary `d`?",
-        options: ["Error KeyError", "0", "None"],
+        question: "Jika `a = [1, 2]`, `b = a`, lalu `b.append(3)`, berapa isi `a`?",
+        options: ["[1, 2]", "[1, 2, 3]", "Error"],
         correctIndex: 1,
-        explanation: "Argumen kedua pada `.get(kunci, default)` menjadi nilai balik jika kunci belum ada.",
+        explanation: "`b` hanya alias ke list yang sama dengan `a`, sehingga perubahan terlihat di keduanya.",
+      },
+      {
+        id: "q-23-2",
+        question: "Bagaimana cara membuat salinan list independen dari `a`?",
+        options: ["b = a", "b = a.copy()", "b = (a)"],
+        correctIndex: 1,
+        explanation: "`.copy()` membuat objek list baru dengan elemen yang sama.",
       },
     ],
   },
-  "3-1-sorting-searching-arena": {
+  "2-4-dict-set-dan-grouping": {
     readingMaterial: {
       summary:
-        "Algoritma yang efisien bisa memangkas waktu pencarian 1 juta data dari jutaan langkah menjadi hanya ~20 langkah!",
+        "`dict` menyimpan pasangan kunci→nilai untuk akses instan, sedangkan `set` menyimpan elemen unik tanpa duplikat.",
       sections: [
         {
-          heading: "Linear Search vs Binary Search",
-          body: "Linear Search mengecek data satu per satu ($O(n)$). Binary Search membelah data yang sudah terurut menjadi dua bagian di setiap langkah ($O(\\log n)$), jauh lebih cepat untuk data besar.",
+          heading: "Akses Aman dengan `.get()`",
+          body: "Mengakses `stok['kamera']` langsung akan meledakkan `KeyError` jika kunci belum ada. Gunakan `stok.get('kamera', 0)` agar program tetap aman.",
         },
       ],
       keyTakeaways: [
-        "Binary Search hanya bekerja jika data sudah terurut.",
-        "Setiap langkah Binary Search membuang separuh area pencarian.",
+        "`set()` otomatis membuang duplikat.",
+        "`.get(kunci, default)` mencegah `KeyError` saat kunci belum tersedia.",
+      ],
+    },
+    quiz: [
+      {
+        id: "q-24-1",
+        question: "Apa yang terjadi jika kita memanggil `d.get('x', 0)` pada `d = {'a': 1}`?",
+        options: ["Error KeyError", "Mengembalikan 0", "Mengembalikan 1"],
+        correctIndex: 1,
+        explanation: "Nilai default `0` dikembalikan saat kunci `'x'` tidak ditemukan.",
+      },
+      {
+        id: "q-24-2",
+        question: "Struktur data mana yang otomatis menghapus elemen duplikat?",
+        options: ["list", "tuple", "set"],
+        correctIndex: 2,
+        explanation: "`set` hanya menyimpan elemen unik.",
+      },
+    ],
+  },
+  "2-5-boss-error-handling-budget": {
+    readingMaterial: {
+      summary:
+        "Di dunia nyata, data selalu mengandung nilai rusak atau format tidak terduga. `try / except` menangkap error spesifik sehingga pipeline tetap berjalan dengan aman.",
+      sections: [
+        {
+          heading: "Tangkap Error Spesifik (Jangan Asal `except:`)",
+          body: "Menangkap `ValueError` saat mengonversi teks ke `int` memastikan kita hanya melewati data yang gagal di-parse, bukan menyembunyikan bug lain.",
+          codeExample: `try:
+    nilai = int(raw_val)
+except ValueError:
+    continue  # Lewati baris rusak`,
+        },
+      ],
+      keyTakeaways: [
+        "Gunakan `except ValueError:` (spesifik), hindari `except:` kosong.",
+        "Pola `hasil[k] = hasil.get(k, 0) + v` adalah dasar agregasi/grouping.",
+      ],
+    },
+    quiz: [
+      {
+        id: "q-25-1",
+        question: "Exception apa yang muncul saat menjalankan `int('RUSAK')` di Python?",
+        options: ["KeyError", "ValueError", "ZeroDivisionError"],
+        correctIndex: 1,
+        explanation: "Teks yang tidak merepresentasikan angka memicu `ValueError`.",
+      },
+      {
+        id: "q-25-2",
+        question: "Apa fungsi perintah `continue` di dalam loop `for`?",
+        options: [
+          "Menghentikan seluruh loop",
+          "Melewati sisa baris iterasi saat ini dan lanjut ke item berikutnya",
+          "Mengulang dari baris pertama file",
+        ],
+        correctIndex: 1,
+        explanation: "`continue` melompat ke iterasi berikutnya tanpa mematikan loop.",
+      },
+    ],
+  },
+  "3-1-big-o-dan-binary-search": {
+    readingMaterial: {
+      summary:
+        "Big-O mengukur bagaimana jumlah langkah algoritma tumbuh saat ukuran data `n` membesar. Binary Search memangkas pencarian terurut menjadi $O(\\log n)$.",
+      sections: [
+        {
+          heading: "Perbandingan Skala Nyata",
+          body: "Untuk `n = 1.000.000`, Linear Search butuh hingga 1.000.000 langkah. Binary Search hanya butuh maksimal ~20 langkah karena setiap iterasi membuang separuh ruang pencarian.",
+        },
+      ],
+      keyTakeaways: [
+        "Syarat mutlak Binary Search: data harus sudah terurut.",
+        "Gunakan `//` (integer division) untuk menghitung indeks tengah.",
       ],
     },
     quiz: [
       {
         id: "q-31-1",
-        question: "Apa syarat wajib agar algoritma Binary Search dapat bekerja dengan benar?",
+        question: "Syarat wajib agar Binary Search menghasilkan jawaban yang benar adalah...",
         options: [
-          "Data harus berupa huruf saja",
-          "Data dalam list harus sudah dalam keadaan terurut",
-          "Jumlah data harus genap",
+          "Data sudah terurut",
+          "Semua data bernilai positif",
+          "Ukuran data harus kelipatan 10",
         ],
+        correctIndex: 0,
+        explanation: "Membuang separuh data hanya valid jika urutan elemen terjamin.",
+      },
+      {
+        id: "q-31-2",
+        question: "Berapa kompleksitas waktu Binary Search?",
+        options: ["O(1)", "O(log n)", "O(n^2)"],
         correctIndex: 1,
-        explanation: "Binary Search membandingkan nilai tengah; ini hanya valid jika data sudah terurut.",
+        explanation: "Ruang pencarian dibagi 2 setiap langkah → logaritmik.",
       },
     ],
   },
-  "3-2-stack-rekursi-memoization": {
+  "3-2-hash-lookup-vs-list": {
     readingMaterial: {
       summary:
-        "Rekursi terjadi saat fungsi memanggil dirinya sendiri. Agar tidak berputar selamanya, wajib ada Base Case, dan Memoization mencegah perhitungan ulang.",
+        "Mencari `x in my_list` memeriksa elemen satu per satu ($O(n)$). Mencari `x in my_set` memakai fungsi hash sehingga hampir instan ($O(1)$).",
       sections: [
         {
-          heading: "Call Stack & Memoization",
-          body: "Setiap pemanggilan fungsi ditumpuk di Call Stack. Pada Fibonacci rekursif biasa, cabang yang sama dihitung jutaan kali. Dengan menyimpan hasil di dictionary `memo`, kompleksitas turun drastis menjadi linear!",
+          heading: "Menghindari Nested Loop Lambat",
+          body: "Mencari elemen yang sama di dua list dengan 2 loop `for` bersarang membutuhkan $O(n \\times m)$ langkah. Mengubahnya ke `set` memangkasnya menjadi $O(n + m)$.",
         },
       ],
       keyTakeaways: [
-        "Setiap fungsi rekursif wajib memiliki kondisi berhenti (*Base Case*).",
-        "Memoization menyimpan hasil sub-masalah agar tidak dihitung berulang kali.",
+        "Gunakan `set`/`dict` untuk lookup keanggotaan berulang.",
+        "`set(a) & set(b)` mencari irisan dua himpunan secara cepat.",
       ],
     },
     quiz: [
       {
         id: "q-32-1",
-        question: "Apa tujuan utama teknik Memoization pada fungsi rekursif?",
-        options: [
-          "Menyimpan hasil perhitungan yang sudah pernah dikerjakan agar tidak dihitung ulang",
-          "Menghapus memori RAM komputer",
-          "Membuat fungsi berjalan tanpa base case",
-        ],
+        question: "Berapa rata-rata kompleksitas waktu pengecekan `x in my_set`?",
+        options: ["O(1)", "O(n)", "O(n log n)"],
         correctIndex: 0,
-        explanation: "Memoization (caching) mempercepat rekursi secara drastis dengan menghindari kerja ganda.",
+        explanation: "Hash table langsung melompat ke alamat bucket elemen.",
+      },
+      {
+        id: "q-32-2",
+        question: "Di bidang NLP, struktur data apa yang umum dipakai memetakan kata → ID integer secara instan?",
+        options: ["dict (Hash Map)", "Nested list", "String panjang"],
+        correctIndex: 0,
+        explanation: "Dictionary vocabulary memberikan lookup $O(1)$ per kata.",
       },
     ],
   },
-  "3-3-boss-graph-bfs-dfs": {
+  "3-3-rekursi-call-stack-memo": {
     readingMaterial: {
       summary:
-        "Graph memodelkan jaringan hubungan antar titik (node), seperti peta jalan atau jaringan saraf tiruan.",
+        "Rekursi memecah masalah ke versi lebih kecil dari dirinya sendiri hingga menyentuh *Base Case*. Memoization menyimpan hasil agar cabang yang sama tidak dihitung berulang kali.",
       sections: [
         {
-          heading: "BFS vs DFS",
-          body: "BFS (*Breadth-First Search*) memakai antrean (`deque`) dan menjelajah lapis demi lapis sehingga dijamin menemukan jalur terpendek pada graf tanpa bobot. DFS menelusuri satu cabang sedalam mungkin terlebih dahulu.",
+          heading: "Dari Lambat Eksponensial ke Linear",
+          body: "Fibonacci rekursif biasa untuk `n = 35` memicu puluhan juta panggilan berulang. Dengan dictionary `memo`, setiap nilai `fib(k)` hanya dihitung tepat 1 kali!",
         },
       ],
       keyTakeaways: [
-        "BFS menggunakan struktur antrean FIFO (`collections.deque`).",
-        "Himpunan `visited` wajib dipakai agar tidak berputar di siklus graf yang sama.",
+        "Tanpa Base Case, rekursi berakhir dengan `RecursionError` (Stack Overflow).",
+        "Memoization (caching) adalah dasar konsep Dynamic Programming.",
       ],
     },
     quiz: [
       {
         id: "q-33-1",
-        question: "Struktur data apa yang digunakan algoritma BFS untuk menyimpan antrean node yang akan dikunjungi?",
-        options: ["Queue (FIFO) / deque", "Set acak", "String"],
+        question: "Apa yang terjadi jika fungsi rekursif tidak memiliki Base Case?",
+        options: [
+          "Berjalan terus hingga memicu RecursionError",
+          "Otomatis mengembalikan 0",
+          "Berubah menjadi for loop",
+        ],
         correctIndex: 0,
-        explanation: "BFS memproses node berdasarkan urutan kedatangan (First-In, First-Out).",
+        explanation: "Call Stack akan penuh dan Python menghentikan program dengan `RecursionError`.",
+      },
+      {
+        id: "q-33-2",
+        question: "Apa fungsi utama dictionary `memo` pada `fib_memo`?",
+        options: [
+          "Menyimpan hasil sub-masalah yang sudah dihitung agar bisa dipakai ulang",
+          "Mengurutkan hasil Fibonacci",
+          "Menghapus bilangan ganjil",
+        ],
+        correctIndex: 0,
+        explanation: "Lookup `n in memo` menghemat jutaan perhitungan redundan.",
+      },
+    ],
+  },
+  "3-4-boss-graph-bfs-dfs": {
+    readingMaterial: {
+      summary:
+        "Graph terdiri dari Node dan Edge. BFS memakai antrean (`deque`) untuk menjelajah lapis demi lapis; ini juga menjadi intuisi penting untuk Tree dan Computational Graph (DAG) di Deep Learning.",
+      sections: [
+        {
+          heading: "Mengapa `visited` Wajib Ada?",
+          body: "Pada graf yang memiliki siklus (`A -> B -> A`), tanpa himpunan `visited`, BFS akan berputar selamanya mengunjungi node yang sama berulang-ulang.",
+        },
+      ],
+      keyTakeaways: [
+        "BFS menjamin jalur terpendek pada graf tak berbobot.",
+        "Selalu tandai node sebagai `visited` saat dimasukkan ke antrean.",
+      ],
+    },
+    quiz: [
+      {
+        id: "q-34-1",
+        question: "Struktur data antrean FIFO yang efisien di Python untuk BFS adalah...",
+        options: ["collections.deque", "dict", "set"],
+        correctIndex: 0,
+        explanation: "`deque.popleft()` berjalan dalam $O(1)$.",
+      },
+      {
+        id: "q-34-2",
+        question: "Apa risiko jika tidak memakai `visited` pada traversal graf yang punya siklus?",
+        options: [
+          "Terjebak dalam perulangan tak terbatas",
+          "Graf otomatis terurut",
+          "Jarak menjadi nol",
+        ],
+        correctIndex: 0,
+        explanation: "Node akan terus dimasukkan ulang ke antrean tanpa henti.",
       },
     ],
   },

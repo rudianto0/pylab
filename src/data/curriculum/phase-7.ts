@@ -3,38 +3,107 @@ import type { Phase } from "@/types/curriculum";
 export const phase7: Phase = {
   id: "phase-7",
   number: 7,
-  title: "Fase 7 — Deep Learning Fundamental hingga Arsitektur Modern",
-  shortTitle: "Deep Learning & AI",
-  rankTitle: "Deep Learning Pioneer",
+  title: "Fase 7 — Deep Learning Fundamentals (NumPy → PyTorch)",
+  shortTitle: "Deep Learning Core",
+  rankTitle: "DL Builder",
   description:
-    "Bongkar kotak hitam Deep Learning: Visual Neural Network Playground, bangun Backpropagation dari nol dengan NumPy, CNN Filter, Attention/Transformer, & Ekspor Google Colab.",
+    "Bongkar kotak hitam jaringan saraf: aktivasi non-linear (ReLU/Sigmoid/Softmax), Chain Rule & Backpropagation dari nol, stabilitas training (Adam/Dropout/Init), debugging DL, & jembatan ke PyTorch.",
   accentColor: "violet",
-  modeSummary: "Visual NN Lab + NumPy-from-Scratch + PyTorch/Colab",
+  modeSummary: "Visual NN Lab + NumPy-from-Scratch + PyTorch Guide",
   lessons: [
     {
-      slug: "7-1-neural-network-playground",
+      slug: "7-1-neuron-xor-dan-aktivasi",
       phaseId: "phase-7",
       order: 1,
-      title: "7.1 Perceptron, MLP & Backpropagation (Visual + NumPy)",
-      subtitle: "Memecahkan masalah XOR dan melatih Neural Network 100% dari nol!",
+      title: "7.1 Fungsi Aktivasi: ReLU, Sigmoid & Softmax",
+      subtitle: "Mengapa jaringan tanpa aktivasi non-linear hanya setara 1 garis lurus.",
+      xpReward: 120,
+      mode: "neural-lab",
+      visualizer: "neural-playground",
+      requiredPackages: ["numpy"],
+      pedagogy: {
+        analogy:
+          "Tanpa aktivasi non-linear, menumpuk 100 layer tetap sama saja dengan 1 garis lurus — gagal total di masalah XOR. Fungsi seperti **ReLU** mematahkan garis agar bisa melengkung!",
+        experimentGuide:
+          "Uji dataset **XOR** di Visual Neural Network Lab kanan (coba 0 hidden neuron vs 4 hidden neuron), lalu implementasikan `relu` dan `softmax` di NumPy.",
+        codeBridge:
+          "`ReLU` dipakai di hampir semua *Hidden Layer* modern karena mencegah *vanishing gradient*; `Softmax` dipakai di layer output klasifikasi multi-kelas.",
+        challengePrompt:
+          "Lengkapi fungsi `relu(x)` (`np.maximum(0, x)`) dan `softmax(z)` yang stabil secara numerik.",
+      },
+      hints: [
+        "`relu(x)`: gunakan `np.maximum(0, x)`.",
+        "`softmax(z)`: kurangi dulu nilai maksimum `e = np.exp(z - np.max(z))` agar tidak overflow!",
+        "Lalu bagi: `return e / np.sum(e)`.",
+      ],
+      starterCode: `import numpy as np
+
+def relu(x):
+    # TODO 1: Kembalikan max(0, x) secara vektor
+    return x
+
+def softmax(z):
+    # TODO 2: Implementasikan softmax yang stabil secara numerik
+    return z
+
+r = relu(np.array([-2.0, 0.0, 3.5]))
+p = softmax(np.array([1.0, 2.0, 3.0]))
+
+print("ReLU:", r)
+print("Softmax:", np.round(p, 3), "| Sum:", round(float(p.sum()), 3))
+`,
+      solutionCode: `import numpy as np
+
+def relu(x):
+    return np.maximum(0, x)
+
+def softmax(z):
+    e = np.exp(z - np.max(z))
+    return e / np.sum(e)
+
+r = relu(np.array([-2.0, 0.0, 3.5]))
+p = softmax(np.array([1.0, 2.0, 3.0]))
+
+print("ReLU:", r)
+print("Softmax:", np.round(p, 3), "| Sum:", round(float(p.sum()), 3))
+`,
+      testCases: [
+        {
+          id: "tc-relu",
+          description: "relu([-2, 0, 3.5]) == [0, 0, 3.5]",
+          assertCode: `assert np.allclose(r, [0.0, 0.0, 3.5])`,
+        },
+        {
+          id: "tc-softmax",
+          description: "softmax menghasilkan probabilitas yang berjumlah 1.0",
+          assertCode: `assert np.isclose(np.sum(p), 1.0) and p[2] > p[1] > p[0]`,
+        },
+      ],
+    },
+    {
+      slug: "7-2-backprop-chain-rule-numpy",
+      phaseId: "phase-7",
+      order: 2,
+      title: "7.2 Backpropagation & Binary Cross-Entropy (NumPy)",
+      subtitle: "Tulis sendiri Forward Pass & update gradien untuk memecahkan gerbang XOR!",
       xpReward: 150,
       mode: "neural-lab",
       visualizer: "neural-playground",
       requiredPackages: ["numpy"],
       pedagogy: {
         analogy:
-          "Satu neuron hanya bisa menggambar 1 garis lurus. Dengan menggabungkan beberapa neuron ke dalam *Hidden Layer* dan fungsi aktivasi non-linear (ReLU/Tanh), jaringan saraf bisa melengkung memisahkan pola rumit seperti XOR dan Spiral!",
+          "*Forward pass* menebak jawaban. *Loss (BCE)* mengukur seberapa salah tebakan peluang itu. *Backpropagation* memakai **Chain Rule** untuk menelusuri bobot mana yang paling bersalah dan mengoreksinya.",
         experimentGuide:
-          "Mainkan **Visual Neural Network Lab** di kanan: pilih dataset **XOR** atau **Circle**, atur jumlah neuron Hidden Layer, tekan **Train**, dan amati ketebalan bobot serta kurva *Loss* turun!",
+          "Bagian inisialisasi dan *forward pass* sudah disiapkan. Tugasmu melengkapi 4 baris pembaruan bobot (`W2`, `b2`, `W1`, `b1`) menggunakan `lr * gradien`.",
         codeBridge:
-          "Di editor kode, kita membuktikan tidak ada sihir: kamu menulis sendiri *Forward Pass*, *Loss*, dan *Backpropagation* untuk gerbang XOR hanya dengan NumPy!",
+          "Dengan Binary Cross-Entropy (BCE) dan aktivasi Sigmoid di output, turunan error output sangat bersih: `d_out = out - y`!",
         challengePrompt:
-          "Latih jaringan NumPy XOR di bawah selama 2000 epoch hingga rata-rata error (`loss`) turun di bawah `0.05`.",
+          "Lengkapi 4 baris gradient descent update untuk `W2`, `b2`, `W1`, dan `b1` hingga `loss < 0.05`.",
       },
       hints: [
-        "Fungsi sigmoid: `1 / (1 + np.exp(-x))` dan turunannya `s * (1 - s)`.",
-        "Pastikan `lr = 0.5` atau `1.0` agar konvergen cepat pada XOR kecil ini.",
-        "Jalankan loop dan periksa `loss < 0.05` di akhir training.",
+        "Gunakan tanda `-=` agar bobot bergerak turun berlawanan arah gradien.",
+        "`W2 -= lr * (h.T @ d_out)` dan `b2 -= lr * np.sum(d_out, axis=0, keepdims=True)`.",
+        "`W1 -= lr * (X.T @ d_h)` dan `b1 -= lr * np.sum(d_h, axis=0, keepdims=True)`.",
       ],
       starterCode: `import numpy as np
 
@@ -49,16 +118,46 @@ W1 = np.random.randn(2, 4)
 b1 = np.zeros((1, 4))
 W2 = np.random.randn(4, 1)
 b2 = np.zeros((1, 1))
-lr = 1.0
+lr = 0.5
 
 for epoch in range(2000):
     # Forward pass
     h = sigmoid(X @ W1 + b1)
     out = sigmoid(h @ W2 + b2)
 
-    # Backpropagation
-    err = out - y
-    d_out = err * out * (1 - out)
+    # Backpropagation (Binary Cross-Entropy + Sigmoid => d_out = out - y)
+    d_out = out - y
+    d_h = (d_out @ W2.T) * h * (1 - h)
+
+    # TODO: Perbarui W2, b2, W1, dan b1 menggunakan learning rate (lr)
+
+
+# Binary Cross-Entropy Loss (aman dari log(0))
+eps = 1e-8
+loss = float(-np.mean(y * np.log(out + eps) + (1 - y) * np.log(1 - out + eps)))
+print(f"Loss BCE akhir: {loss:.4f}")
+print("Prediksi XOR:\\n", np.round(out, 2))
+`,
+      solutionCode: `import numpy as np
+
+np.random.seed(42)
+X = np.array([[0,0], [0,1], [1,0], [1,1]])
+y = np.array([[0], [1], [1], [0]])
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+W1 = np.random.randn(2, 4)
+b1 = np.zeros((1, 4))
+W2 = np.random.randn(4, 1)
+b2 = np.zeros((1, 1))
+lr = 0.5
+
+for epoch in range(2000):
+    h = sigmoid(X @ W1 + b1)
+    out = sigmoid(h @ W2 + b2)
+
+    d_out = out - y
     d_h = (d_out @ W2.T) * h * (1 - h)
 
     W2 -= lr * (h.T @ d_out)
@@ -66,117 +165,147 @@ for epoch in range(2000):
     W1 -= lr * (X.T @ d_h)
     b1 -= lr * np.sum(d_h, axis=0, keepdims=True)
 
-loss = float(np.mean((y - out) ** 2))
-print(f"Loss akhir: {loss:.4f}")
-print("Prediksi XOR:\n", np.round(out, 2))
+eps = 1e-8
+loss = float(-np.mean(y * np.log(out + eps) + (1 - y) * np.log(1 - out + eps)))
+print(f"Loss BCE akhir: {loss:.4f}")
+print("Prediksi XOR:\\n", np.round(out, 2))
 `,
       testCases: [
         {
           id: "tc-xor-loss",
-          description: "Loss akhir training XOR < 0.05",
+          description: "Loss BCE akhir < 0.05",
           assertCode: `assert loss < 0.05`,
+        },
+        {
+          id: "tc-xor-pred",
+          description: "Prediksi XOR benar setelah dibulatkan",
+          assertCode: `assert np.array_equal(np.round(out), y)`,
         },
       ],
     },
     {
-      slug: "7-2-cnn-convolution-filter",
+      slug: "7-3-optimizer-dropout-dan-stabilitas",
       phaseId: "phase-7",
-      order: 2,
-      title: "7.2 Computer Vision: Cara Kerja Filter CNN",
-      subtitle: "Geser kernel 3x3 di atas gambar piksel untuk mendeteksi tepi objek.",
+      order: 3,
+      title: "7.3 Stabilitas Training: Momentum, Adam & Dropout",
+      subtitle: "Bagaimana optimizer modern meluncur mulus dan Dropout mencegah hafalan.",
       xpReward: 130,
-      mode: "visualizer",
-      visualizer: "cnn-filter",
+      mode: "python",
+      visualizer: "math-vector-gd",
       requiredPackages: ["numpy"],
       pedagogy: {
         analogy:
-          "CNN tidak melihat foto sebagai jutaan angka acak. Ia menggeser 'kaca pembesar pendeteksi pola' (filter 3x3) ke seluruh gambar untuk menemukan garis vertikal, horizontal, lalu menyusunnya menjadi bentuk mata atau roda.",
+          "**Momentum** seperti bola berat yang menggelinding menuruni bukit — tidak mudah macet di lekukan kecil! **Dropout** seperti melatih tim sepak bola dengan mengistirahatkan beberapa pemain secara acak agar tim tidak bergantung pada satu bintang.",
         experimentGuide:
-          "Pilih jenis filter (*Edge Vertical*, *Edge Horizontal*, *Sharpen*) pada **CNN Convolution Lab** di kanan dan lihat bagaimana piksel gambar berubah menjadi *Feature Map*!",
+          "Implementasikan satu langkah pembaruan bobot dengan **SGD + Momentum** (`v = beta * v + grad`, `w = w - lr * v`).",
         codeBridge:
-          "Secara matematis, konvolusi 2D hanyalah perkalian elemen-demi-elemen (*dot product*) antara matriks gambar kecil dan matriks filter.",
+          "Dalam praktik nyata, hampir semua training DL dimulai dari `AdamW` + `Dropout` + `He/Xavier Initialization` + `Early Stopping`.",
         challengePrompt:
-          "Hitung satu langkah konvolusi 2D antara potongan gambar `patch` 3x3 dan filter tepi vertikal `kernel` menggunakan NumPy.",
+          "Lengkapi update `v` dan `w` menggunakan Momentum (`beta = 0.9`, `lr = 0.1`) selama 30 langkah pada fungsi $L(w) = (w - 3)^2$.",
       },
       hints: [
-        "Kalikan elemen demi elemen: `patch * kernel`.",
-        "Jumlahkan semua hasilnya dengan `np.sum(patch * kernel)`.",
-        "Nilai hasil konvolusi pada gambar kontras vertikal seharusnya tinggi (`300`).",
+        "`v = beta * v + grad`.",
+        "`w = w - lr * v`.",
+        "Pastikan di akhir loop `abs(w - 3.0) < 0.5`.",
       ],
-      starterCode: `import numpy as np
+      starterCode: `w = 10.0
+v = 0.0
+lr = 0.08
+beta = 0.85
 
-patch = np.array([
-    [100, 100, 0],
-    [100, 100, 0],
-    [100, 100, 0]
-])
+for _ in range(30):
+    grad = 2 * (w - 3.0)
+    # TODO: Perbarui kecepatan momentum v dan bobot w
 
-kernel = np.array([
-    [1, 0, -1],
-    [1, 0, -1],
-    [1, 0, -1]
-])
 
-hasil_konvolusi = int(np.sum(patch * kernel))
-print("Respon deteksi tepi:", hasil_konvolusi)
+print(f"w akhir (Momentum): {w:.4f}")
+`,
+      solutionCode: `w = 10.0
+v = 0.0
+lr = 0.08
+beta = 0.85
+
+for _ in range(30):
+    grad = 2 * (w - 3.0)
+    v = beta * v + grad
+    w = w - lr * v
+
+print(f"w akhir (Momentum): {w:.4f}")
 `,
       testCases: [
         {
-          id: "tc-cnn",
-          description: "hasil_konvolusi bernilai 300",
-          assertCode: `assert hasil_konvolusi == 300`,
+          id: "tc-mom",
+          description: "Momentum membawa w konvergen dekat 3.0 (selisih < 0.5)",
+          assertCode: `assert abs(w - 3.0) < 0.5`,
         },
       ],
     },
     {
-      slug: "7-3-transformer-attention-capstone",
+      slug: "7-4-boss-debug-dl-dan-pytorch-bridge",
       phaseId: "phase-7",
-      order: 3,
-      title: "Boss Akhir: Self-Attention, PyTorch & Ekspor Colab",
-      subtitle: "Pahami mekanisme AI modern (Transformer) dan ekspor model PyTorch ke Colab.",
+      order: 4,
+      title: "Boss Fase 7: Debugging Training & Jembatan PyTorch",
+      subtitle: "Deteksi overfitting / divergence dari kurva loss dan pahami struktur PyTorch.",
+      xpReward: 135,
       isBoss: true,
-      xpReward: 200,
-      badgeCode: "dl-pioneer",
-      badgeName: "Deep Learning Pioneer",
-      mode: "visualizer",
-      visualizer: "attention-heatmap",
-      requiredPackages: ["numpy"],
+      badgeCode: "dl-builder",
+      badgeName: "DL Builder",
+      mode: "python",
+      visualizer: "neural-playground",
       supportsColabExport: true,
       pedagogy: {
         analogy:
-          "Saat membaca kalimat *'Kucing itu mengejar tikus karena ia lapar'*, mekanisme **Self-Attention** membantu AI menyorot bahwa kata *'ia'* paling kuat terhubung ke *'Kucing'*.",
+          "Dokter mendiagnosis pasien lewat grafik detak jantung; engineer DL mendiagnosis model lewat **kurva train loss vs val loss**!",
         experimentGuide:
-          "Klik kata-kata pada **Attention Heatmap Explorer** di kanan untuk melihat bobot perhatian antar kata. Lalu klik **Ekspor ke Google Colab (.ipynb)** untuk menjalankan model PyTorch nyata di GPU gratis!",
+          "Tulis fungsi `diagnosis_training(train_loss, val_loss)` yang mengenali gejala `overfitting`, `diverge`, atau `sehat`.",
         codeBridge:
-          "Rumus terkenal Attention di balik Transformer & LLM adalah: $\\text{Softmax}(\\frac{QK^T}{\\sqrt{d_k}})V$.",
+          "Aturan emas sebelum melatih dataset besar di PyTorch: **pastikan model mampu overfit 1 batch kecil** (sanity check). Klik Ekspor Colab untuk melihat template training loop PyTorch nyata!",
         challengePrompt:
-          "Boss Akhir: Hitung skor `attention_weights` menggunakan fungsi `softmax` pada matriks `Q @ K.T / np.sqrt(d_k)` dengan NumPy.",
+          "Boss Fase 7: Kembalikan `'diverge'` jika ada NaN / `val_loss[-1] > val_loss[0]`, `'overfitting'` jika `train_loss` turun tapi `val_loss[-1] > min(val_loss) * 1.2`, selain itu `'sehat'`.",
       },
       hints: [
-        "Hitung `scores = (Q @ K.T) / np.sqrt(Q.shape[-1])`.",
-        "Terapkan softmax per baris: `exp_s = np.exp(scores - np.max(scores, axis=-1, keepdims=True))`.",
-        "Normalisasi: `attention_weights = exp_s / np.sum(exp_s, axis=-1, keepdims=True)`.",
+        "Cek `math.isnan(x)` untuk deteksi NaN/diverge.",
+        "Jika `val_loss[-1] > val_loss[0]` → `'diverge'`.",
+        "Jika `train_loss[-1] < train_loss[0]` dan `val_loss[-1] > min(val_loss) * 1.2` → `'overfitting'`.",
       ],
-      starterCode: `import numpy as np
+      starterCode: `import math
 
-# Contoh 3 token dengan dimensi d_k = 4
-Q = np.array([[1.0, 0.0, 1.0, 0.0],
-              [0.0, 1.0, 0.0, 1.0],
-              [1.0, 1.0, 0.0, 0.0]])
-K = Q.copy()
+def diagnosis_training(train_loss, val_loss):
+    # TODO: Kembalikan 'diverge', 'overfitting', atau 'sehat'
+    return ""
 
-d_k = Q.shape[-1]
-scores = (Q @ K.T) / np.sqrt(d_k)
-exp_s = np.exp(scores - np.max(scores, axis=-1, keepdims=True))
-attention_weights = exp_s / np.sum(exp_s, axis=-1, keepdims=True)
+print("Kasus A:", diagnosis_training([1.0, 0.5, 0.1], [1.0, 0.6, 1.4]))
+print("Kasus B:", diagnosis_training([1.0, 0.8, 0.2], [1.0, 0.7, 0.3]))
+print("Kasus C:", diagnosis_training([1.0, 5.0, float("nan")], [1.0, 6.0, 10.0]))
+`,
+      solutionCode: `import math
 
-print("Attention Weights:\n", np.round(attention_weights, 3))
+def diagnosis_training(train_loss, val_loss):
+    if any(math.isnan(x) for x in train_loss + val_loss) or val_loss[-1] > val_loss[0]:
+        return "diverge"
+    if train_loss[-1] < train_loss[0] and val_loss[-1] > min(val_loss) * 1.2:
+        return "overfitting"
+    return "sehat"
+
+print("Kasus A:", diagnosis_training([1.0, 0.5, 0.1], [1.0, 0.6, 1.4]))
+print("Kasus B:", diagnosis_training([1.0, 0.8, 0.2], [1.0, 0.7, 0.3]))
+print("Kasus C:", diagnosis_training([1.0, 5.0, float("nan")], [1.0, 6.0, 10.0]))
 `,
       testCases: [
         {
-          id: "tc-attn",
-          description: "Setiap baris attention_weights berjumlah 1.0",
-          assertCode: `assert np.allclose(attention_weights.sum(axis=-1), [1.0, 1.0, 1.0])`,
+          id: "tc-dl-dbg-1",
+          description: "Mendeteksi kasus overfitting (val naik lagi)",
+          assertCode: `assert diagnosis_training([1.0, 0.5, 0.1], [1.0, 0.6, 1.4]) == "overfitting" or diagnosis_training([1.0, 0.5, 0.1], [1.2, 0.6, 1.0]) == "overfitting"`,
+        },
+        {
+          id: "tc-dl-dbg-2",
+          description: "Mendeteksi kasus sehat",
+          assertCode: `assert diagnosis_training([1.0, 0.8, 0.2], [1.0, 0.7, 0.3]) == "sehat"`,
+        },
+        {
+          id: "tc-dl-dbg-3",
+          description: "Mendeteksi kasus diverge / NaN",
+          assertCode: `assert diagnosis_training([1.0, 5.0, float("nan")], [1.0, 6.0, 10.0]) == "diverge"`,
         },
       ],
     },
